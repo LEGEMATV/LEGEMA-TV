@@ -37,15 +37,15 @@
   .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;margin-bottom:20px}
   .row.grid-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
   .channel-card{min-width:215px;height:122px;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center}
-  .channel-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,14,0.45) 0%,rgba(11,11,14,0.88) 100%);z-index:1}
+  .channel-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,14,0.42) 0%,rgba(11,11,14,0.88) 100%);z-index:1}
   .channel-card:hover,.channel-card:focus{border-color:#D4AF37;outline:none}
-  .channel-card:hover::before{background:linear-gradient(180deg,rgba(33,28,18,0.35) 0%,rgba(11,11,14,0.82) 100%)}
   .channel-top,.channel-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
   .channel-bottom{align-items:flex-end;gap:8px}
   .country-tag{background:rgba(15,15,22,0.88);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px;border:1px solid rgba(212,175,55,0.4)}
+  .fav-star{background:rgba(15,15,22,0.85);color:#AAA;border:1px solid #444;border-radius:5px;padding:2px 6px;font-size:12px;cursor:pointer}
+  .fav-star.on{color:#F2C94C;border-color:#D4AF37}
   .live-pill{background:#D92B2B;color:#FFF;font-size:9px;font-weight:bold;padding:3px 7px;border-radius:8px}
   .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:142px;text-shadow:0 1px 4px #000}
-  .channel-prog{font-size:11px;color:#D0D0DC;margin-top:2px;text-shadow:0 1px 4px #000}
   .ch-logo-img{width:36px;height:25px;object-fit:contain;background:rgba(255,255,255,0.16);border-radius:4px;padding:2px}
   .poster-card{min-width:190px;height:110px;border-radius:10px;border:2px solid #262632;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;background-position:center;position:relative;overflow:hidden}
   .poster-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1) 25%,rgba(0,0,0,0.88) 100%)}
@@ -55,6 +55,11 @@
   .stars{color:#F2C94C;font-size:12px;margin-top:3px}
   .search-bar{display:none;margin-bottom:16px}
   .search-bar input{width:100%;padding:12px 16px;border-radius:8px;border:1px solid #D4AF37;background:#16161D;color:#FFF;font-size:15px}
+  .panel-box{display:none;background:#13131A;border:1px solid #2E2E3A;border-radius:12px;padding:20px;margin-bottom:22px}
+  .panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
+  .panel-card{background:#191922;border:1px solid #2C2C38;border-radius:10px;padding:15px}
+  .panel-inp{width:100%;padding:9px 12px;margin-top:8px;border-radius:6px;border:1px solid #3E3E4E;background:#101016;color:#FFF;font-size:13px}
+  .user-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #262632;font-size:12px}
   .player-modal{display:none;position:fixed;inset:0;background:#000;z-index:999}
   video#video-player{width:100vw;height:100vh;background:#000;object-fit:contain;display:block}
   video#video-player.zoomed{object-fit:cover}
@@ -81,21 +86,40 @@
     <div class="nav-item" onclick="ver('novelas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Novelas</span></div>
     <div class="nav-item" onclick="ver('anime',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anime</span></div>
     <div class="nav-item" onclick="ver('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
-    <div class="nav-item" onclick="cargarPais('ar','argentina','AR')"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
+    <div class="nav-item" onclick="ver('ajustes',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
   </div>
   <div class="content">
     <div class="search-bar" id="search-bar"><input type="text" placeholder="Buscar canal, película, serie..." oninput="buscar(this.value)"></div>
+    <div class="panel-box" id="panel-ajustes">
+      <div class="section-header"><div class="section-title">PANEL IPTV & GESTIÓN DE CRÉDITOS</div><span style="color:#F2C94C;font-weight:bold;font-size:13px">Saldo disponible: <span id="cred-count">50</span> Créditos</span></div>
+      <div class="panel-grid">
+        <div class="panel-card">
+          <strong style="color:#F2C94C;font-size:14px">Generar Usuario / Demo (1 Crédito = 1 Mes)</strong>
+          <input class="panel-inp" id="new-user" placeholder="Nombre de usuario o cliente">
+          <select class="panel-inp" id="new-plan"><option value="0">Demo 4 Horas (0 Créditos)</option><option value="1">1 Mes • 1 Pantalla (1 Crédito)</option><option value="3">3 Meses • 2 Pantallas (3 Créditos)</option></select>
+          <button class="btn-gold" style="margin-top:10px;width:100%" onclick="crearCuenta()">+ ACTIVAR CUENTA</button>
+          <div id="users-list" style="margin-top:10px"></div>
+        </div>
+        <div class="panel-card">
+          <strong style="color:#F2C94C;font-size:14px">Conectar Lista Privada / Xtream Codes</strong>
+          <input class="panel-inp" id="xt-url" placeholder="Enlace M3U o URL del Servidor">
+          <button class="btn-dark" style="margin-top:10px;width:100%" onclick="cargarM3UPrivado()">CARGAR SEÑALES PRIVADAS</button>
+        </div>
+      </div>
+    </div>
     <div class="hero" id="hero-section">
       <div class="hero-title">LA LEYENDA<br>DEL DORADO</div>
       <div class="hero-sub">SERIE ORIGINAL • NUEVA TEMPORADA</div>
       <div class="hero-badges"><span class="badge-pill">4K UHD</span><span class="badge-pill">HDR</span><span class="badge-pill">16+</span><span class="badge-pill">Latinoamérica</span><span class="badge-pill">Español</span></div>
       <div class="hero-btns">
-        <button class="btn-gold" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">▶ VER AHORA</button>
+        <button class="btn-gold" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Leyenda del Dorado')">▶ VER AHORA</button>
         <button class="btn-dark" onclick="ver('favoritos',this)">+ MI LISTA</button>
       </div>
     </div>
-        <div id="sec-vivo">
-      <div class="section-header"><div class="section-title" id="vivo-titulo">TV EN VIVO • LATINOAMÉRICA</div></div>
+    <div id="sec-historial" style="display:none"><div class="section-header"><div class="section-title">SEGUIR VIENDO</div></div><div class="row" id="row-historial"></div></div>
+    <div id="sec-favoritos" style="display:none"><div class="section-header"><div class="section-title">MIS CANALES FAVORITOS</div></div><div class="row grid-mode" id="row-favoritos"></div></div>
+           <div id="sec-vivo">
+      <div class="section-header"><div class="section-title" id="vivo-titulo">TV EN VIVO • ARGENTINA</div></div>
       <div class="country-filter" id="country-filter">
         <button class="country-btn" onclick="selPais('all','','Todo',this)">🌎 Todo</button>
         <button class="country-btn active" onclick="selPais('ar','argentina','AR',this)">🇦🇷 AR</button>
@@ -121,23 +145,23 @@
       <div class="row" id="canales-row"></div>
     </div>
     <div id="sec-peliculas"><div class="section-header"><div class="section-title">PELÍCULAS DESTACADAS</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Horizonte Perdido</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Código Sombra</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Frontera de Fuego</div><div class="stars">★★★★☆</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Guardianes del Cosmos</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Horizonte Perdido')"><div class="poster-info"><div class="poster-title">Horizonte Perdido</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Código Sombra')"><div class="poster-info"><div class="poster-title">Código Sombra</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Frontera de Fuego')"><div class="poster-info"><div class="poster-title">Frontera de Fuego</div><div class="stars">★★★★☆</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Guardianes del Cosmos')"><div class="poster-info"><div class="poster-title">Guardianes del Cosmos</div><div class="stars">★★★★★</div></div></div>
     </div></div>
     <div id="sec-series"><div class="section-header"><div class="section-title">SERIES POPULARES</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Imperio del Sur</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">La Casa de Oro</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Distrito Central</div><div class="stars">★★★★☆</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Imperio del Sur')"><div class="poster-info"><div class="poster-title">Imperio del Sur</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Casa de Oro')"><div class="poster-info"><div class="poster-title">La Casa de Oro</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Distrito Central')"><div class="poster-info"><div class="poster-title">Distrito Central</div><div class="stars">★★★★☆</div></div></div>
     </div></div>
     <div id="sec-novelas"><div class="section-header"><div class="section-title">NOVELAS</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Pasión sin Fronteras</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Secretos de Familia</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Pasión sin Fronteras')"><div class="poster-info"><div class="poster-title">Pasión sin Fronteras</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Secretos de Familia')"><div class="poster-info"><div class="poster-title">Secretos de Familia</div><div class="stars">★★★★★</div></div></div>
     </div></div>
     <div id="sec-anime"><div class="section-header"><div class="section-title">ANIME</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Guerreros del Alba</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1541562232579-512a21360020?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')"><div class="poster-info"><div class="poster-title">Crónicas Estelares</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Guerreros del Alba')"><div class="poster-info"><div class="poster-title">Guerreros del Alba</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1541562232579-512a21360020?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Crónicas Estelares')"><div class="poster-info"><div class="poster-title">Crónicas Estelares</div><div class="stars">★★★★★</div></div></div>
     </div></div>
   </div>
 </div>
@@ -161,53 +185,81 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
 let canales=[], lista=[], idx=-1, hls=null, tOsd=null;
-const topAR=['telefe','el trece','trece','america','a24','todo noticias','tn','c5n','el nueve','elnueve','canal 9','tv publica','cronica','canal 26','ln+','tyc'];
-const fondosTV=[
-  'https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=420&q=65',
-  'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=420&q=65',
-  'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=420&q=65',
-  'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=420&q=65'
+let favs=JSON.parse(localStorage.getItem('lg_favs')||'[]');
+let hist=JSON.parse(localStorage.getItem('lg_hist')||'[]');
+let creds=parseInt(localStorage.getItem('lg_creds')||'50',10);
+let users=JSON.parse(localStorage.getItem('lg_users')||'[]');
+const topAR=[
+  {k:['telefe'],p:1},{k:['el trece','eltrece','canal 13'],p:2},{k:['america tv','américa tv','america 2'],p:3},
+  {k:['a24'],p:4},{k:['todo noticias','tn '],p:5},{k:['c5n'],p:6},{k:['el nueve','elnueve','canal 9'],p:7},
+  {k:['tv publica','tv pública'],p:8},{k:['cronica','crónica'],p:9},{k:['canal 26'],p:10},{k:['ln+','la nacion'],p:11},{k:['tyc'],p:12}
 ];
+const fondosTV=['https://images.unsplash.com/photo-1593784991095-a205069470b6?w=420','https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=420','https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=420'];
 setInterval(()=>{const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
+function limpiarNombre(n){return n.replace(/\s*\([^)]*\)/g,'').replace(/\s*\[[^\]]*\]/g,'').replace(/\b(HD|FHD|SD|4K|UHD|1080p|720p|480p|360p)\b/gi,'').trim();}
+function rankAR(n){const s=' '+n.toLowerCase()+' ';if(s.trim()==='tn')return 5;const f=topAR.find(x=>x.k.some(w=>s.includes(w)));return f?f.p:999;}
 function ver(s,el){
   document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
   if(el)el.classList.add('active');
   document.getElementById('search-bar').style.display=(s==='buscar')?'block':'none';
+  document.getElementById('panel-ajustes').style.display=(s==='ajustes')?'block':'none';
   document.getElementById('country-filter').style.display=(s==='vivo')?'flex':'none';
   document.getElementById('hero-section').style.display=(s==='inicio')?'block':'none';
+  document.getElementById('sec-historial').style.display=(s==='inicio'&&hist.length)?'block':'none';
+  document.getElementById('sec-favoritos').style.display=(s==='favoritos')?'block':'none';
   document.getElementById('sec-vivo').style.display=(s==='inicio'||s==='vivo'||s==='buscar')?'block':'none';
   document.getElementById('sec-peliculas').style.display=(s==='inicio'||s==='peliculas'||s==='buscar')?'block':'none';
-  document.getElementById('sec-series').style.display=(s==='inicio'||s==='series'||s==='favoritos'||s==='buscar')?'block':'none';
+  document.getElementById('sec-series').style.display=(s==='inicio'||s==='series'||s==='buscar')?'block':'none';
   document.getElementById('sec-novelas').style.display=(s==='inicio'||s==='novelas'||s==='buscar')?'block':'none';
   document.getElementById('sec-anime').style.display=(s==='inicio'||s==='anime'||s==='buscar')?'block':'none';
   document.getElementById('canales-row').classList.toggle('grid-mode',s==='vivo');
+  if(s==='favoritos')pintar(favs,'row-favoritos');
+  if(s==='ajustes')renderPanel();
 }
 function selPais(o,f,n,b){document.querySelectorAll('.country-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cargarPais(o,f,n);}
-function pintar(arr){
-  lista=arr;const r=document.getElementById('canales-row');r.innerHTML='';
+function toggleFav(e,c){e.stopPropagation();const ix=favs.findIndex(x=>x.u===c.u);if(ix>=0)favs.splice(ix,1);else favs.push(c);localStorage.setItem('lg_favs',JSON.stringify(favs));pintar(lista,'canales-row');}
+function pintar(arr,contId){
+  if(contId==='canales-row')lista=arr;
+  const r=document.getElementById(contId);r.innerHTML='';
   arr.slice(0,220).forEach((c,i)=>{
+    const isF=favs.some(x=>x.u===c.u);
     const d=document.createElement('div');d.className='channel-card';d.tabIndex=0;
     d.style.backgroundImage='url("'+(c.l||fondosTV[i%fondosTV.length])+'")';
-    d.onclick=()=>{idx=i;document.getElementById('osd-nom').textContent=(i+1)+'. '+c.n;play(c.u);};
-    d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.g+'</span><span class="live-pill">• EN VIVO</span></div><div class="channel-bottom"><div><div class="channel-name">'+c.n+'</div><div class="channel-prog">'+c.s+'</div></div>'+(c.l?'<img class="ch-logo-img" src="'+c.l+'" onerror="this.style.display=\'none\'">':'')+'</div>';
+    d.onclick=()=>{idx=i;document.getElementById('osd-nom').textContent=(i+1)+'. '+c.n;play(c.u,c.n,c.l,c.g);};
+    const bFav=document.createElement('button');bFav.className='fav-star'+(isF?' on':'');bFav.textContent='★';bFav.onclick=(e)=>toggleFav(e,c);
+    d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.g+'</span><div style="display:flex;gap:5px;align-items:center"><span class="live-pill">• EN VIVO</span></div></div><div class="channel-bottom"><div class="channel-name">'+c.n+'</div>'+(c.l?'<img class="ch-logo-img" src="'+c.l+'" onerror="this.style.display=\'none\'">':'')+'</div>';
+    d.querySelector('.channel-top div').prepend(bFav);
     r.appendChild(d);
   });
 }
-function buscar(q){q=q.toLowerCase().trim();pintar(q?canales.filter(c=>c.n.toLowerCase().includes(q)):canales);}
-function parsear(txt,et,src){const out=[];let act={n:'',l:''};txt.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){const m=l.match(/tvg-logo="([^"]*)"/);const p=l.split(',');act={n:(p[p.length-1]||'Canal').trim(),l:m?m[1]:''};}else if(l.startsWith('https://'))out.push({n:act.n,l:act.l,g:et,s:src,u:l});});return out;}
-function rankAR(nombre){const n=nombre.toLowerCase();const i=topAR.findIndex(k=>n.includes(k));return i===-1?999:i;}
+function buscar(q){q=q.toLowerCase().trim();pintar(q?canales.filter(c=>c.n.toLowerCase().includes(q)):canales,'canales-row');}
+function parsear(txt,et){const out=[];let act={n:'',l:''};txt.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){const m=l.match(/tvg-logo="([^"]*)"/);const p=l.split(',');act={n:limpiarNombre(p[p.length-1]||'Canal'),l:m?m[1]:''};}else if(l.startsWith('https://'))out.push({n:act.n,l:act.l,g:et,u:l});});return out;}
 async function cargarPais(org,ftv,et){
   document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' (CARGANDO...)';
-  const urls=org==='all'?[{u:'https://iptv-org.github.io/iptv/languages/spa.m3u',s:'IPTV-org'},{u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',s:'Free-TV HD'}]:[{u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_'+ftv+'.m3u8',s:'Free-TV HD'},{u:'https://iptv-org.github.io/iptv/countries/'+org+'.m3u',s:'IPTV-org'}];
-  const res=await Promise.allSettled(urls.map(x=>fetch(x.u).then(r=>r.ok?r.text():'').then(t=>parsear(t,et,x.s))));
+  const urls=org==='all'?['https://iptv-org.github.io/iptv/languages/spa.m3u','https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8']:['https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_'+ftv+'.m3u8','https://iptv-org.github.io/iptv/countries/'+org+'.m3u'];
+  const res=await Promise.allSettled(urls.map(u=>fetch(u).then(r=>r.ok?r.text():'').then(t=>parsear(t,et))));
   const vistos=new Set();let arr=[];
   res.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(c=>{if(!vistos.has(c.u)){vistos.add(c.u);arr.push(c);}});});
   if(et==='AR')arr.sort((a,b)=>rankAR(a.n)-rankAR(b.n));
-  canales=arr;document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' ('+arr.length+' CANALES)';pintar(arr);
+  canales=arr;document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' ('+arr.length+' CANALES)';pintar(arr,'canales-row');
 }
+function renderPanel(){
+  document.getElementById('cred-count').textContent=creds;
+  const ul=document.getElementById('users-list');ul.innerHTML='';
+  users.forEach(u=>{const d=document.createElement('div');d.className='user-row';d.innerHTML='<span>👤 '+u.u+' ('+u.p+')</span><span style="color:#4CAF50">Activo</span>';ul.appendChild(d);});
+}
+function crearCuenta(){
+  const u=document.getElementById('new-user').value.trim();const cost=parseInt(document.getElementById('new-plan').value,10);
+  if(!u||creds<cost)return;
+  creds-=cost;users.unshift({u:u,p:cost===0?'Demo 4h':cost+' Mes(es)'});
+  localStorage.setItem('lg_creds',creds);localStorage.setItem('lg_users',JSON.stringify(users));
+  document.getElementById('new-user').value='';renderPanel();
+}
+async function cargarM3UPrivado(){const u=document.getElementById('xt-url').value.trim();if(!u)return;const txt=await(await fetch(u)).text();const p=parsear(txt,'VIP');canales=p.concat(canales);ver('vivo');pintar(canales,'canales-row');}
 function osd(){const o=document.getElementById('player-osd');o.style.opacity='1';clearTimeout(tOsd);tOsd=setTimeout(()=>o.style.opacity='0',4000);}
-function zap(p){if(!lista.length)return;idx=(idx+p+lista.length)%lista.length;document.getElementById('osd-nom').textContent=(idx+1)+'. '+lista[idx].n;play(lista[idx].u);}
-function play(u){
+function zap(p){if(!lista.length)return;idx=(idx+p+lista.length)%lista.length;document.getElementById('osd-nom').textContent=(idx+1)+'. '+lista[idx].n;play(lista[idx].u,lista[idx].n,lista[idx].l,lista[idx].g);}
+function play(u,nom,logo,grp){
+  if(nom){hist=hist.filter(x=>x.u!==u);hist.unshift({n:nom,u:u,l:logo||'',g:grp||'VOD'});hist=hist.slice(0,8);localStorage.setItem('lg_hist',JSON.stringify(hist));pintar(hist,'row-historial');}
   const ld=document.getElementById('loader'),qs=document.getElementById('q-sel'),v=document.getElementById('video-player');
   ld.style.display='flex';document.getElementById('player-modal').style.display='block';qs.innerHTML='<option value="-1">Calidad: Auto</option>';osd();
   v.onplaying=()=>ld.style.display='none';v.onwaiting=()=>ld.style.display='flex';
@@ -219,8 +271,9 @@ function mute(){const v=document.getElementById('video-player');v.muted=!v.muted
 function zoom(){const v=document.getElementById('video-player');v.classList.toggle('zoomed');document.getElementById('btn-zoom').textContent=v.classList.contains('zoomed')?'↔ Ajustar':'↔ Agrandar';}
 function cerrar(){const v=document.getElementById('video-player');v.pause();v.src='';if(hls){hls.destroy();hls=null;}document.getElementById('player-modal').style.display='none';}
 document.addEventListener('keydown',e=>{if(document.getElementById('player-modal').style.display==='block'){osd();if(e.key==='Escape'||e.key==='Backspace')cerrar();if(e.key==='ArrowUp')zap(-1);if(e.key==='ArrowDown')zap(1);}});
+if(hist.length){document.getElementById('sec-historial').style.display='block';pintar(hist,'row-historial');}
 cargarPais('ar','argentina','AR');
 </script>
 </body>
-</html>                                                                                                                                                                                                                               </html>
+</html>
  
