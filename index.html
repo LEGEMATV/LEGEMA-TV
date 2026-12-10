@@ -64,10 +64,10 @@
     <div class="nav-item" onclick="filtrar('series',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg><span>Series</span></div>
     <div class="nav-item" onclick="filtrar('paises',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg><span>Países</span></div>
     <div class="nav-item" onclick="filtrar('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
-    <div class="nav-item" onclick="cargarDesdeGithub('https://iptv-org.github.io/iptv/languages/spa.m3u','Latinoamérica')"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
+    <div class="nav-item" onclick="cargarPaisCombinado('all','Latinoamérica')"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
   </div>
   <div class="content">
-    <div class="search-bar" id="search-bar"><input type="text" placeholder="Buscar canal..." oninput="buscarCanal(this.value)"></div>
+    <div class="search-bar" id="search-bar"><input type="text" id="search-input" placeholder="Buscar cualquier canal (ej: Canal 9, Chaco, TN, Caracol...)" oninput="buscarCanal(this.value)"></div>
     <div class="hero" id="hero-section">
       <div class="hero-title">LA LEYENDA DEL DORADO</div>
       <div class="hero-sub">SERIE ORIGINAL • 4K UHD • LATINOAMÉRICA</div>
@@ -77,26 +77,26 @@
       <div class="section-header">
         <div class="section-title" id="vivo-titulo">TV EN VIVO • CARGANDO...</div>
         <div class="country-filter">
-          <button class="country-btn active" onclick="cambiarPais('https://iptv-org.github.io/iptv/languages/spa.m3u','Todos',this)">🌎 Todos</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_argentina.m3u8','Argentina',this)">🇦🇷 AR</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_bolivia.m3u8','Bolivia',this)">🇧🇴 BO</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8','Brasil',this)">🇧🇷 BR</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_chile.m3u8','Chile',this)">🇨🇱 CL</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_colombia.m3u8','Colombia',this)">🇨🇴 CO</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_costa_rica.m3u8','Costa Rica',this)">🇨🇷 CR</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_cuba.m3u8','Cuba',this)">🇨🇺 CU</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ecuador.m3u8','Ecuador',this)">🇪🇨 EC</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_el_salvador.m3u8','El Salvador',this)">🇸🇻 SV</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_guatemala.m3u8','Guatemala',this)">🇬🇹 GT</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_honduras.m3u8','Honduras',this)">🇭🇳 HN</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_mexico.m3u8','México',this)">🇲🇽 MX</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_nicaragua.m3u8','Nicaragua',this)">🇳🇮 NI</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_panama.m3u8','Panamá',this)">🇵🇦 PA</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_paraguay.m3u8','Paraguay',this)">🇵🇾 PY</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_peru.m3u8','Perú',this)">🇵🇪 PE</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_dominican_republic.m3u8','Rep. Dominicana',this)">🇩🇴 DO</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_uruguay.m3u8','Uruguay',this)">🇺🇾 UY</button>
-          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_venezuela.m3u8','Venezuela',this)">🇻🇪 VE</button>
+          <button class="country-btn active" onclick="cambiarPais('all','Todos',this)">🌎 Todos</button>
+          <button class="country-btn" onclick="cambiarPais('ar','Argentina',this)">🇦🇷 AR</button>
+          <button class="country-btn" onclick="cambiarPais('bo','Bolivia',this)">🇧🇴 BO</button>
+          <button class="country-btn" onclick="cambiarPais('br','Brasil',this)">🇧🇷 BR</button>
+          <button class="country-btn" onclick="cambiarPais('cl','Chile',this)">🇨🇱 CL</button>
+          <button class="country-btn" onclick="cambiarPais('co','Colombia',this)">🇨🇴 CO</button>
+          <button class="country-btn" onclick="cambiarPais('cr','Costa Rica',this)">🇨🇷 CR</button>
+          <button class="country-btn" onclick="cambiarPais('cu','Cuba',this)">🇨🇺 CU</button>
+          <button class="country-btn" onclick="cambiarPais('ec','Ecuador',this)">🇪🇨 EC</button>
+          <button class="country-btn" onclick="cambiarPais('sv','El Salvador',this)">🇸🇻 SV</button>
+          <button class="country-btn" onclick="cambiarPais('gt','Guatemala',this)">🇬🇹 GT</button>
+          <button class="country-btn" onclick="cambiarPais('hn','Honduras',this)">🇭🇳 HN</button>
+          <button class="country-btn" onclick="cambiarPais('mx','México',this)">🇲🇽 MX</button>
+          <button class="country-btn" onclick="cambiarPais('ni','Nicaragua',this)">🇳🇮 NI</button>
+          <button class="country-btn" onclick="cambiarPais('pa','Panamá',this)">🇵🇦 PA</button>
+          <button class="country-btn" onclick="cambiarPais('py','Paraguay',this)">🇵🇾 PY</button>
+          <button class="country-btn" onclick="cambiarPais('pe','Perú',this)">🇵🇪 PE</button>
+          <button class="country-btn" onclick="cambiarPais('do','Rep. Dominicana',this)">🇩🇴 DO</button>
+          <button class="country-btn" onclick="cambiarPais('uy','Uruguay',this)">🇺🇾 UY</button>
+          <button class="country-btn" onclick="cambiarPais('ve','Venezuela',this)">🇻🇪 VE</button>
         </div>
       </div>
       <div class="row" id="canales-row"></div>
@@ -127,18 +127,78 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
   let todosLosCanales=[];
+  const freeTvMap={ar:'argentina',bo:'bolivia',br:'brazil',cl:'chile',co:'colombia',cr:'costa_rica',cu:'cuba',ec:'ecuador',sv:'el_salvador',gt:'guatemala',hn:'honduras',mx:'mexico',ni:'nicaragua',pa:'panama',py:'paraguay',pe:'peru',do:'dominican_republic',uy:'uruguay',ve:'venezuela'};
+
   setInterval(()=>{const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
-  function toggleBuscador(el){if(el){document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');}const b=document.getElementById('search-bar');b.style.display=b.style.display==='block'?'none':'block';}
+  function toggleBuscador(el){if(el){document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');}const b=document.getElementById('search-bar');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')document.getElementById('search-input').focus();}
   function filtrar(sec,el){document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));if(el)el.classList.add('active');const r=document.getElementById('canales-row');document.getElementById('hero-section').style.display=sec==='inicio'?'block':'none';document.getElementById('sec-vivo').style.display=(sec==='inicio'||sec==='vivo'||sec==='paises')?'block':'none';document.getElementById('sec-peliculas').style.display=(sec==='inicio'||sec==='peliculas')?'block':'none';document.getElementById('sec-series').style.display=(sec==='inicio'||sec==='series'||sec==='favoritos')?'block':'none';r.classList.toggle('grid-mode',sec==='vivo'||sec==='paises');}
-  function cambiarPais(url,nombre,btn){document.querySelectorAll('.country-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cargarDesdeGithub(url,nombre);}
-  function renderizarCanales(lista){const row=document.getElementById('canales-row');row.innerHTML='';lista.slice(0,120).forEach(c=>{const d=document.createElement('div');d.className='channel-card';d.onclick=()=>reproducir(c.nombre,c.url);const lg=c.logo?'<img class="ch-logo-img" src="'+c.logo+'" onerror="this.style.display=\'none\'">':'';d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.grupo+'</span><span class="live-pill">• EN VIVO</span></div><div class="channel-bottom"><div><div class="channel-name">'+c.nombre+'</div><div class="channel-prog">Señal abierta</div></div>'+lg+'</div>';row.appendChild(d);});}
+  function cambiarPais(cod,nombre,btn){document.querySelectorAll('.country-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cargarPaisCombinado(cod,nombre);}
+
+  function renderizarCanales(lista){
+    const row=document.getElementById('canales-row');
+    row.innerHTML='';
+    lista.forEach(c=>{
+      const d=document.createElement('div');
+      d.className='channel-card';
+      d.onclick=()=>reproducir(c.nombre,c.url);
+      const lg=c.logo?'<img class="ch-logo-img" src="'+c.logo+'" onerror="this.style.display=\'none\'">':'';
+      d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.grupo+'</span><span class="live-pill">• EN VIVO</span></div><div class="channel-bottom"><div><div class="channel-name">'+c.nombre+'</div><div class="channel-prog">'+c.fuente+'</div></div>'+lg+'</div>';
+      row.appendChild(d);
+    });
+  }
+
   function buscarCanal(q){q=q.toLowerCase().trim();renderizarCanales(q?todosLosCanales.filter(c=>c.nombre.toLowerCase().includes(q)||c.grupo.toLowerCase().includes(q)):todosLosCanales);}
-  async function cargarDesdeGithub(url,et){const t=document.getElementById('vivo-titulo');t.textContent='TV EN VIVO • '+et.toUpperCase()+' (CARGANDO...)';try{const r=await fetch(url);const txt=await r.text();const ls=txt.split('\n');todosLosCanales=[];let act={nombre:'',logo:'',grupo:'LATAM'};ls.forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){const lm=l.match(/tvg-logo="([^"]*)"/);const gm=l.match(/group-title="([^"]*)"/);const p=l.split(',');act={nombre:(p[p.length-1]||'Canal TV').trim(),logo:lm?lm[1]:'',grupo:gm&&gm[1]?gm[1].split(';')[0]:'LATAM'};}else if(l.startsWith('https://')){todosLosCanales.push({nombre:act.nombre,logo:act.logo,grupo:act.grupo,url:l});}});t.textContent='TV EN VIVO • '+et.toUpperCase()+' ('+todosLosCanales.length+' CANALES)';renderizarCanales(todosLosCanales);}catch(e){t.textContent='TV EN VIVO • ERROR AL CARGAR';}}
+
+  function parsearM3U(txt,fuente){
+    const ls=txt.split('\n');const res=[];let act={nombre:'',logo:'',grupo:'LATAM'};
+    ls.forEach(l=>{
+      l=l.trim();
+      if(l.startsWith('#EXTINF')){
+        const lm=l.match(/tvg-logo="([^"]*)"/);
+        const gm=l.match(/group-title="([^"]*)"/);
+        const p=l.split(',');
+        act={nombre:(p[p.length-1]||'Canal TV').trim(),logo:lm?lm[1]:'',grupo:gm&&gm[1]?gm[1].split(';')[0]:'LATAM'};
+      }else if(l.startsWith('https://')){
+        res.push({nombre:act.nombre,logo:act.logo,grupo:act.grupo,url:l,fuente:fuente});
+      }
+    });
+    return res;
+  }
+
+  async function cargarPaisCombinado(cod,et){
+    const t=document.getElementById('vivo-titulo');
+    t.textContent='TV EN VIVO • '+et.toUpperCase()+' (UNIENDO FUENTES...)';
+    const urls=[];
+    if(cod==='all'){
+      urls.push({u:'https://iptv-org.github.io/iptv/languages/spa.m3u',f:'IPTV-org'});
+      urls.push({u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',f:'Free-TV'});
+    }else{
+      if(freeTvMap[cod])urls.push({u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_'+freeTvMap[cod]+'.m3u8',f:'Free-TV HD'});
+      urls.push({u:'https://iptv-org.github.io/iptv/countries/'+cod+'.m3u',f:'IPTV-org'});
+    }
+
+    const resultados=await Promise.allSettled(urls.map(item=>fetch(item.u).then(r=>r.ok?r.text():'').then(txt=>parsearM3U(txt,item.f))));
+    const vistos=new Set();
+    todosLosCanales=[];
+    resultados.forEach(r=>{
+      if(r.status==='fulfilled'){
+        r.value.forEach(c=>{
+          if(!vistos.has(c.url)){
+            vistos.add(c.url);
+            todosLosCanales.push(c);
+          }
+        });
+      }
+    });
+    t.textContent='TV EN VIVO • '+et.toUpperCase()+' ('+todosLosCanales.length+' CANALES TOTALES)';
+    renderizarCanales(todosLosCanales);
+  }
+
   let hls=null;
   function reproducir(titulo,url){document.getElementById('player-title').textContent=titulo;document.getElementById('player-status').textContent='Conectando...';document.getElementById('player-modal').style.display='flex';const v=document.getElementById('video-player');if(hls){hls.destroy();hls=null;}if(typeof Hls!=='undefined'&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>{document.getElementById('player-status').textContent='En vivo';v.play();});hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)document.getElementById('player-status').textContent='Señal caída en origen, probá otro canal.';});}else{v.src=url;v.play();}}
   function cerrarReproductor(){const v=document.getElementById('video-player');v.pause();v.src='';if(hls){hls.destroy();hls=null;}document.getElementById('player-modal').style.display='none';}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){if(document.getElementById('player-modal').style.display==='flex')cerrarReproductor();}});
-  window.onload=()=>cargarDesdeGithub('https://iptv-org.github.io/iptv/languages/spa.m3u','Latinoamérica');
+  window.onload=()=>cargarPaisCombinado('ar','Argentina');
 </script>
 </body>
 </html>
