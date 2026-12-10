@@ -20,7 +20,7 @@
   .nav-item.active,.nav-item:hover,.nav-item:focus{color:#F6E6B4;background:rgba(212,175,55,0.2);border-left-color:#D4AF37;font-weight:bold;outline:none}
   .nav-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
   .live-dot{width:8px;height:8px;background:#E53935;border-radius:50%;margin-left:auto}
-  .content{flex:1;padding:20px 24px 44px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .content{flex:1;padding:20px 24px 44px 24px;overflow-y:auto}
   .hero{border-radius:14px;padding:28px 32px;margin-bottom:22px;border:1px solid rgba(212,175,55,0.35);background:linear-gradient(90deg,#0D0D12 38%,rgba(13,13,18,0.45) 75%,rgba(13,13,18,0.2) 100%),url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1100&q=75") center/cover}
   .hero-title{font-family:Georgia,serif;font-size:32px;font-weight:bold;line-height:1.12;margin-bottom:8px}
   .hero-sub{color:#D4D4DF;font-size:12px;letter-spacing:1.3px;margin-bottom:12px}
@@ -29,26 +29,26 @@
   .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
   .btn-gold{background:linear-gradient(135deg,#F2C94C,#D4AF37);color:#0B0B0E;border:none;padding:10px 18px;border-radius:7px;font-weight:bold;font-size:13px;cursor:pointer}
   .btn-dark{background:rgba(24,24,32,0.88);color:#F6E6B4;border:1px solid rgba(212,175,55,0.45);padding:10px 18px;border-radius:7px;font-weight:bold;font-size:13px;cursor:pointer}
+  .btn-gold:focus,.btn-dark:focus{outline:2px solid #FFF}
   .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
   .section-title{color:#E6C15A;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px}
   .country-filter{display:none;gap:7px;flex-wrap:wrap;margin-bottom:14px;padding:10px;background:#13131A;border:1px solid #2A2A36;border-radius:10px}
   .country-btn{background:#1B1B24;color:#C8C8D4;border:1px solid #3A3A48;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer}
-  .country-btn.active,.country-btn:hover{background:#D4AF37;color:#0B0B0E;font-weight:bold;border-color:#D4AF37}
-  .row{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px 2px;margin-bottom:18px;-webkit-overflow-scrolling:touch}
+  .country-btn.active,.country-btn:hover,.country-btn:focus{background:#D4AF37;color:#0B0B0E;font-weight:bold;border-color:#D4AF37;outline:none}
+  .row{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px 2px;margin-bottom:16px}
   .row::-webkit-scrollbar{height:4px}
   .row::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
   .row.grid-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-  .channel-card{min-width:215px;height:122px;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center}
-  .channel-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,14,0.42) 0%,rgba(11,11,14,0.88) 100%);z-index:1}
-  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;outline:none}
-  .channel-top,.channel-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+  .channel-card{min-width:210px;height:114px;border-radius:10px;padding:12px;border:2px solid #262632;background:linear-gradient(145deg,#181822 0%,#101016 100%);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden}
+  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;background:linear-gradient(145deg,#262014 0%,#14120E 100%);outline:none}
+  .channel-top,.channel-bottom{display:flex;justify-content:space-between;align-items:center}
   .channel-bottom{align-items:flex-end;gap:8px}
-  .country-tag{background:rgba(15,15,22,0.88);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px;border:1px solid rgba(212,175,55,0.4)}
-  .fav-star{background:rgba(15,15,22,0.85);color:#AAA;border:1px solid #444;border-radius:5px;padding:2px 6px;font-size:12px;cursor:pointer}
-  .fav-star.on{color:#F2C94C;border-color:#D4AF37}
+  .country-tag{background:rgba(212,175,55,0.16);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px;border:1px solid rgba(212,175,55,0.35)}
+  .fav-star{background:#121218;color:#888;border:1px solid #3A3A48;border-radius:5px;padding:2px 7px;font-size:13px;cursor:pointer}
+  .fav-star.on{color:#F2C94C;border-color:#D4AF37;background:#262010}
   .live-pill{background:#D92B2B;color:#FFF;font-size:9px;font-weight:bold;padding:3px 7px;border-radius:8px}
-  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:142px;text-shadow:0 1px 4px #000}
-  .ch-logo-img{width:36px;height:25px;object-fit:contain;background:rgba(255,255,255,0.16);border-radius:4px;padding:2px}
+  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+  .ch-logo-img{width:38px;height:26px;object-fit:contain;background:rgba(255,255,255,0.1);border-radius:4px;padding:2px}
   .poster-card{min-width:190px;height:110px;border-radius:10px;border:2px solid #262632;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;background-position:center;position:relative;overflow:hidden}
   .poster-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1) 25%,rgba(0,0,0,0.88) 100%)}
   .poster-card:hover,.poster-card:focus{border-color:#D4AF37;outline:none}
@@ -79,16 +79,16 @@
 </div>
 <div class="layout">
   <div class="sidebar">
-    <div class="nav-item" onclick="ver('buscar',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg><span>Buscar</span></div>
-    <div class="nav-item active" onclick="ver('inicio',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Inicio</span></div>
-    <div class="nav-item" onclick="ver('vivo',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>TV en Vivo</span><span class="live-dot"></span></div>
-    <div class="nav-item" onclick="ver('peliculas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg><span>Películas</span></div>
-    <div class="nav-item" onclick="ver('series',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg><span>Series</span></div>
-    <div class="nav-item" onclick="ver('novelas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Novelas</span></div>
-    <div class="nav-item" onclick="ver('anime',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anime</span></div>
-    <div class="nav-item" onclick="ver('infantil',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Infantil</span></div>
-    <div class="nav-item" onclick="ver('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
-    <div class="nav-item" onclick="ver('ajustes',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('buscar',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg><span>Buscar</span></div>
+    <div class="nav-item active" tabindex="0" onclick="ver('inicio',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Inicio</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('vivo',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>TV en Vivo</span><span class="live-dot"></span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('peliculas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg><span>Películas</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('series',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg><span>Series</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('novelas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Novelas</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('anime',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anime</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('infantil',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Infantil</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
+    <div class="nav-item" tabindex="0" onclick="ver('ajustes',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
   </div>
   <div class="content">
     <div class="search-bar" id="search-bar"><input type="text" placeholder="Buscar canal, película, serie..." oninput="buscar(this.value)"></div>
@@ -113,13 +113,13 @@
       <div class="hero-title">LA LEYENDA<br>DEL DORADO</div>
       <div class="hero-sub">SERIE ORIGINAL • NUEVA TEMPORADA</div>
       <div class="hero-badges"><span class="badge-pill">4K UHD</span><span class="badge-pill">HDR</span><span class="badge-pill">16+</span><span class="badge-pill">Latinoamérica</span><span class="badge-pill">Español</span></div>
-      <div class="hero-btns">
-        <button class="btn-gold" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Leyenda del Dorado')">▶ VER AHORA</button>
+      <div class="hero-btns dpad-row">
+        <button class="btn-gold" id="btn-hero-play" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Leyenda del Dorado')">▶ VER AHORA</button>
         <button class="btn-dark" onclick="ver('favoritos',this)">+ MI LISTA</button>
       </div>
     </div>
-    <div id="sec-historial" style="display:none"><div class="section-header"><div class="section-title">SEGUIR VIENDO</div></div><div class="row" id="row-historial"></div></div>
-    <div id="sec-favoritos" style="display:none"><div class="section-header"><div class="section-title">MIS CANALES FAVORITOS</div></div><div class="row grid-mode" id="row-favoritos"></div></div>
+    <div id="sec-historial" style="display:none"><div class="section-header"><div class="section-title">SEGUIR VIENDO</div></div><div class="row dpad-row" id="row-historial"></div></div>
+    <div id="sec-favoritos" style="display:none"><div class="section-header"><div class="section-title">MIS CANALES FAVORITOS</div></div><div class="row grid-mode dpad-row" id="row-favoritos"></div></div>
     <div id="sec-vivo">
       <div class="section-header"><div class="section-title" id="vivo-titulo">CANALES NACIONALES</div></div>
       <div class="country-filter" id="country-filter">
@@ -144,27 +144,28 @@
         <button class="country-btn" onclick="selPais('uy','uruguay','UY',this)">🇺🇾 UY</button>
         <button class="country-btn" onclick="selPais('ve','venezuela','VE',this)">🇻🇪 VE</button>
       </div>
-      <div class="row" id="canales-row"></div>
+      <div class="row dpad-row" id="canales-row"></div>
     </div>
-    <div id="sec-deporte"><div class="section-header"><div class="section-title">DEPORTE ARGENTINO</div></div><div class="row" id="row-deporte"></div></div>
-    <div id="sec-interior"><div class="section-header"><div class="section-title">CANALES DEL INTERIOR</div></div><div class="row" id="row-interior"></div></div>
-    <div id="sec-infantil"><div class="section-header"><div class="section-title">INFANTIL</div></div><div class="row" id="row-infantil"></div></div>
-    <div id="sec-peliculas"><div class="section-header"><div class="section-title">PELÍCULAS DESTACADAS</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Horizonte Perdido')"><div class="poster-info"><div class="poster-title">Horizonte Perdido</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Código Sombra')"><div class="poster-info"><div class="poster-title">Código Sombra</div><div class="stars">★★★★★</div></div></div>
+    <div id="sec-deporte"><div class="section-header"><div class="section-title">DEPORTE ARGENTINO</div></div><div class="row dpad-row" id="row-deporte"></div></div>
+    <div id="sec-interior"><div class="section-header"><div class="section-title">CANALES DEL INTERIOR</div></div><div class="row dpad-row" id="row-interior"></div></div>
+    <div id="sec-infantil"><div class="section-header"><div class="section-title">INFANTIL</div></div><div class="row dpad-row" id="row-infantil"></div></div>
+    <div id="sec-peliculas"><div class="section-header"><div class="section-title">PELÍCULAS DESTACADAS</div></div><div class="row dpad-row">
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Horizonte Perdido')"><div class="poster-info"><div class="poster-title">Horizonte Perdido</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Código Sombra')"><div class="poster-info"><div class="poster-title">Código Sombra</div><div class="stars">★★★★★</div></div></div>
     </div></div>
-    <div id="sec-series"><div class="section-header"><div class="section-title">SERIES POPULARES</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Imperio del Sur')"><div class="poster-info"><div class="poster-title">Imperio del Sur</div><div class="stars">★★★★★</div></div></div>
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Casa de Oro')"><div class="poster-info"><div class="poster-title">La Casa de Oro</div><div class="stars">★★★★★</div></div></div>
+    <div id="sec-series"><div class="section-header"><div class="section-title">SERIES POPULARES</div></div><div class="row dpad-row">
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Imperio del Sur')"><div class="poster-info"><div class="poster-title">Imperio del Sur</div><div class="stars">★★★★★</div></div></div>
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','La Casa de Oro')"><div class="poster-info"><div class="poster-title">La Casa de Oro</div><div class="stars">★★★★★</div></div></div>
     </div></div>
-    <div id="sec-novelas"><div class="section-header"><div class="section-title">NOVELAS</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Pasión sin Fronteras')"><div class="poster-info"><div class="poster-title">Pasión sin Fronteras</div><div class="stars">★★★★★</div></div></div>
+    <div id="sec-novelas"><div class="section-header"><div class="section-title">NOVELAS</div></div><div class="row dpad-row">
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Pasión sin Fronteras')"><div class="poster-info"><div class="poster-title">Pasión sin Fronteras</div><div class="stars">★★★★★</div></div></div>
     </div></div>
-    <div id="sec-anime"><div class="section-header"><div class="section-title">ANIME</div></div><div class="row">
-      <div class="poster-card" style="background-image:url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Guerreros del Alba')"><div class="poster-info"><div class="poster-title">Guerreros del Alba</div><div class="stars">★★★★★</div></div></div>
+    <div id="sec-anime"><div class="section-header"><div class="section-title">ANIME</div></div><div class="row dpad-row">
+      <div class="poster-card" tabindex="0" style="background-image:url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400')" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8','Guerreros del Alba')"><div class="poster-info"><div class="poster-title">Guerreros del Alba</div><div class="stars">★★★★★</div></div></div>
     </div></div>
   </div>
-</div><div class="player-modal" id="player-modal" onclick="osd()">
+ </div>
+     <div class="player-modal" id="player-modal" onclick="osd()">
   <video id="video-player" autoplay playsinline></video>
   <div class="loader-overlay" id="loader"><div class="spinner"></div></div>
   <div class="player-osd" id="player-osd" onclick="event.stopPropagation()">
@@ -182,7 +183,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
-let canales=[], lista=[], idx=-1, hls=null, tOsd=null, secAct='inicio';
+let canales=[], lista=[], idx=-1, hls=null, tOsd=null, secAct='inicio', catAR={nac:[],dep:[],inte:[],inf:[]};
 let favs=JSON.parse(localStorage.getItem('lg_favs')||'[]');
 let hist=JSON.parse(localStorage.getItem('lg_hist')||'[]');
 let creds=parseInt(localStorage.getItem('lg_creds')||'50',10);
@@ -210,7 +211,6 @@ const baseInf=[
   {n:'Discovery Kids',l:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Discovery_Kids_logo.svg/320px-Discovery_Kids_logo.svg.png',g:'INFANTIL',u:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
   {n:'Pakapaka',l:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Pakapaka_logo.svg/320px-Pakapaka_logo.svg.png',g:'INFANTIL',u:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
 ];
-const fondosTV=['https://images.unsplash.com/photo-1593784991095-a205069470b6?w=420','https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=420','https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=420'];
 setInterval(()=>{const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 function limpiarNombre(n){return n.replace(/\s*\([^)]*\)/g,'').replace(/\s*\[[^\]]*\]/g,'').replace(/\b(HD|FHD|SD|4K|UHD|1080p|720p|480p|360p)\b/gi,'').trim();}
 function clasificarAR(arr){
@@ -252,17 +252,21 @@ function ver(s,el){
   document.getElementById('canales-row').classList.toggle('grid-mode',s==='vivo');
   document.getElementById('row-infantil').classList.toggle('grid-mode',s==='infantil');
   if(s==='inicio')cargarPais('ar','argentina','AR');
-  if(s==='favoritos')pintar(favs,'row-favoritos');
+  if(s==='favoritos')pintar(favs,'row-favoritos',200);
   if(s==='ajustes')renderPanel();
 }
 function selPais(o,f,n,b){document.querySelectorAll('.country-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cargarPais(o,f,n);}
-function toggleFav(e,c){e.stopPropagation();const ix=favs.findIndex(x=>x.u===c.u);if(ix>=0)favs.splice(ix,1);else favs.push(c);localStorage.setItem('lg_favs',JSON.stringify(favs));pintar(lista,'canales-row');}
-function pintar(arr,contId){
+function refPintar(){
+  if(secAct==='favoritos')pintar(favs,'row-favoritos',200);
+  else if(secAct==='inicio'){pintar(catAR.nac,'canales-row',18);pintar(catAR.dep,'row-deporte',18);pintar(catAR.inte,'row-interior',18);pintar(catAR.inf,'row-infantil',18);}
+  else pintar(lista,'canales-row',180);
+}
+function toggleFav(e,c){e.stopPropagation();const ix=favs.findIndex(x=>x.u===c.u);if(ix>=0)favs.splice(ix,1);else favs.push(c);localStorage.setItem('lg_favs',JSON.stringify(favs));refPintar();}
+function pintar(arr,contId,lim){
   const r=document.getElementById(contId);r.innerHTML='';
-  arr.slice(0,180).forEach((c,i)=>{
+  arr.slice(0,lim||18).forEach((c,i)=>{
     const isF=favs.some(x=>x.u===c.u);
     const d=document.createElement('div');d.className='channel-card';d.tabIndex=0;
-    d.style.backgroundImage='url("'+(c.l||fondosTV[i%fondosTV.length])+'")';
     d.onclick=()=>{lista=arr;idx=i;document.getElementById('osd-nom').textContent=(i+1)+'. '+c.n;play(c.u,c.n,c.l,c.g);};
     const bFav=document.createElement('button');bFav.className='fav-star'+(isF?' on':'');bFav.textContent='★';bFav.onclick=(e)=>toggleFav(e,c);
     d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.g.toUpperCase()+'</span><div style="display:flex;gap:5px;align-items:center"><span class="live-pill">• EN VIVO</span></div></div><div class="channel-bottom"><div class="channel-name">'+c.n+'</div>'+(c.l?'<img class="ch-logo-img" src="'+c.l+'" onerror="this.style.display=\'none\'">':'')+'</div>';
@@ -270,7 +274,7 @@ function pintar(arr,contId){
     r.appendChild(d);
   });
 }
-function buscar(q){q=q.toLowerCase().trim();pintar(q?canales.filter(c=>c.n.toLowerCase().includes(q)):canales,'canales-row');}
+function buscar(q){q=q.toLowerCase().trim();pintar(q?canales.filter(c=>c.n.toLowerCase().includes(q)):canales,'canales-row',150);}
 function parsear(txt,et){const out=[];let act={n:'',l:''};txt.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){const m=l.match(/tvg-logo="([^"]*)"/);const p=l.split(',');act={n:limpiarNombre(p[p.length-1]||'Canal'),l:m?m[1]:''};}else if(l.startsWith('https://'))out.push({n:act.n,l:act.l,g:et,u:l});});return out;}
 async function cargarPais(org,ftv,et){
   document.getElementById('vivo-titulo').textContent=(secAct==='inicio'?'CANALES NACIONALES':'TV EN VIVO • '+et.toUpperCase())+' (CARGANDO...)';
@@ -279,36 +283,26 @@ async function cargarPais(org,ftv,et){
   const vistos=new Set();let arr=[];
   res.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(c=>{if(!vistos.has(c.u)){vistos.add(c.u);arr.push(c);}});});
   if(et==='AR'){
-    const cat=clasificarAR(arr);
-    canales=cat.nac.concat(cat.dep,cat.inte,cat.inf);lista=canales;
-    document.getElementById('vivo-titulo').textContent=(secAct==='inicio'?'CANALES NACIONALES':'TV EN VIVO • AR')+' ('+cat.nac.length+')';
-    pintar(secAct==='inicio'?cat.nac:canales,'canales-row');
-    pintar(cat.dep.length?cat.dep:cat.nac.slice(0,6),'row-deporte');
-    pintar(cat.inte.length?cat.inte:arr.slice(0,8),'row-interior');
-    pintar(cat.inf,'row-infantil');
+    catAR=clasificarAR(arr);
+    canales=catAR.nac.concat(catAR.dep,catAR.inte,catAR.inf);lista=canales;
+    document.getElementById('vivo-titulo').textContent=(secAct==='inicio'?'CANALES NACIONALES':'TV EN VIVO • AR')+' ('+catAR.nac.length+')';
+    pintar(secAct==='inicio'?catAR.nac:canales,'canales-row',secAct==='inicio'?18:180);
+    pintar(catAR.dep.length?catAR.dep:catAR.nac.slice(0,6),'row-deporte',18);
+    pintar(catAR.inte.length?catAR.inte:arr.slice(0,8),'row-interior',18);
+    pintar(catAR.inf,'row-infantil',18);
   }else{
     canales=arr;lista=arr;
     document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' ('+arr.length+' CANALES)';
-    pintar(arr,'canales-row');
+    pintar(arr,'canales-row',180);
   }
 }
-function renderPanel(){
-  document.getElementById('cred-count').textContent=creds;
-  const ul=document.getElementById('users-list');ul.innerHTML='';
-  users.forEach(u=>{const d=document.createElement('div');d.className='user-row';d.innerHTML='<span>👤 '+u.u+' ('+u.p+')</span><span style="color:#4CAF50">Activo</span>';ul.appendChild(d);});
-}
-function crearCuenta(){
-  const u=document.getElementById('new-user').value.trim();const cost=parseInt(document.getElementById('new-plan').value,10);
-  if(!u||creds<cost)return;
-  creds-=cost;users.unshift({u:u,p:cost===0?'Demo 4h':cost+' Mes(es)'});
-  localStorage.setItem('lg_creds',creds);localStorage.setItem('lg_users',JSON.stringify(users));
-  document.getElementById('new-user').value='';renderPanel();
-}
-async function cargarM3UPrivado(){const u=document.getElementById('xt-url').value.trim();if(!u)return;const txt=await(await fetch(u)).text();const p=parsear(txt,'VIP');canales=p.concat(canales);ver('vivo');pintar(canales,'canales-row');}
+function renderPanel(){document.getElementById('cred-count').textContent=creds;const ul=document.getElementById('users-list');ul.innerHTML='';users.forEach(u=>{const d=document.createElement('div');d.className='user-row';d.innerHTML='<span>👤 '+u.u+' ('+u.p+')</span><span style="color:#4CAF50">Activo</span>';ul.appendChild(d);});}
+function crearCuenta(){const u=document.getElementById('new-user').value.trim();const cost=parseInt(document.getElementById('new-plan').value,10);if(!u||creds<cost)return;creds-=cost;users.unshift({u:u,p:cost===0?'Demo 4h':cost+' Mes(es)'});localStorage.setItem('lg_creds',creds);localStorage.setItem('lg_users',JSON.stringify(users));document.getElementById('new-user').value='';renderPanel();}
+async function cargarM3UPrivado(){const u=document.getElementById('xt-url').value.trim();if(!u)return;const txt=await(await fetch(u)).text();const p=parsear(txt,'VIP');canales=p.concat(canales);ver('vivo');pintar(canales,'canales-row',180);}
 function osd(){const o=document.getElementById('player-osd');o.style.opacity='1';clearTimeout(tOsd);tOsd=setTimeout(()=>o.style.opacity='0',4000);}
 function zap(p){if(!lista.length)return;idx=(idx+p+lista.length)%lista.length;document.getElementById('osd-nom').textContent=(idx+1)+'. '+lista[idx].n;play(lista[idx].u,lista[idx].n,lista[idx].l,lista[idx].g);}
 function play(u,nom,logo,grp){
-  if(nom){hist=hist.filter(x=>x.u!==u);hist.unshift({n:nom,u:u,l:logo||'',g:grp||'VOD'});hist=hist.slice(0,8);localStorage.setItem('lg_hist',JSON.stringify(hist));pintar(hist,'row-historial');}
+  if(nom){hist=hist.filter(x=>x.u!==u);hist.unshift({n:nom,u:u,l:logo||'',g:grp||'VOD'});hist=hist.slice(0,8);localStorage.setItem('lg_hist',JSON.stringify(hist));pintar(hist,'row-historial',8);}
   const ld=document.getElementById('loader'),qs=document.getElementById('q-sel'),v=document.getElementById('video-player');
   ld.style.display='flex';document.getElementById('player-modal').style.display='block';qs.innerHTML='<option value="-1">Calidad: Auto</option>';osd();
   v.onplaying=()=>ld.style.display='none';v.onwaiting=()=>ld.style.display='flex';
@@ -318,11 +312,26 @@ function play(u,nom,logo,grp){
 }
 function mute(){const v=document.getElementById('video-player');v.muted=!v.muted;document.getElementById('btn-mute').textContent=v.muted?'🔇 Silencio':'🔊 Sonido';}
 function cerrar(){const v=document.getElementById('video-player');v.pause();v.src='';if(hls){hls.destroy();hls=null;}document.getElementById('player-modal').style.display='none';}
-document.addEventListener('keydown',e=>{if(document.getElementById('player-modal').style.display==='block'){osd();if(e.key==='Escape'||e.key==='Backspace')cerrar();if(e.key==='ArrowLeft')zap(-1);if(e.key==='ArrowRight')zap(1);}});
-if(hist.length){document.getElementById('sec-historial').style.display='block';pintar(hist,'row-historial');}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('player-modal').style.display==='block'){osd();if(e.key==='Escape'||e.key==='Backspace')cerrar();if(e.key==='ArrowLeft')zap(-1);if(e.key==='ArrowRight')zap(1);return;}
+  const ae=document.activeElement;if(!ae||ae.tagName==='INPUT'||ae.tagName==='SELECT')return;
+  if(ae.classList.contains('nav-item')){
+    const navs=[...document.querySelectorAll('.nav-item')];const ni=navs.indexOf(ae);
+    if(e.key==='ArrowDown'&&ni<navs.length-1){e.preventDefault();navs[ni+1].focus();}
+    if(e.key==='ArrowUp'&&ni>0){e.preventDefault();navs[ni-1].focus();}
+    if(e.key==='ArrowRight'){const r=document.querySelector('.dpad-row [tabindex="0"],.dpad-row button');if(r){e.preventDefault();r.focus();}}
+    return;
+  }
+  const row=ae.closest('.dpad-row');if(!row)return;
+  const rows=[...document.querySelectorAll('.dpad-row')].filter(r=>r.offsetParent!==null&&r.querySelector('[tabindex="0"],button'));
+  const items=[...row.querySelectorAll('[tabindex="0"],button')];const ci=items.indexOf(ae);const ri=rows.indexOf(row);
+  if(e.key==='ArrowRight'&&ci<items.length-1){e.preventDefault();items[ci+1].focus();items[ci+1].scrollIntoView({inline:'center',block:'nearest'});}
+  if(e.key==='ArrowLeft'){e.preventDefault();if(ci>0){items[ci-1].focus();items[ci-1].scrollIntoView({inline:'center',block:'nearest'});}else document.querySelector('.nav-item.active').focus();}
+  if(e.key==='ArrowDown'&&ri<rows.length-1){e.preventDefault();const nxt=rows[ri+1].querySelector('[tabindex="0"],button');if(nxt){nxt.focus();nxt.scrollIntoView({block:'center',inline:'nearest'});}}
+  if(e.key==='ArrowUp'&&ri>0){e.preventDefault();const prv=rows[ri-1].querySelector('[tabindex="0"],button');if(prv){prv.focus();prv.scrollIntoView({block:'center',inline:'nearest'});}}
+});
+if(hist.length){document.getElementById('sec-historial').style.display='block';pintar(hist,'row-historial',8);}
 cargarPais('ar','argentina','AR');
 </script>
 </body>
- </html>
-
-
+</html>
