@@ -2,50 +2,59 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEGEMA TV</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{background:#0B0B0E;color:#FFF;font-family:Arial,sans-serif;height:100vh;width:100vw;overflow:hidden}
-  .layout{display:flex;height:100vh;width:100vw}
-  .sidebar{width:205px;background:#111116;padding:14px 0;border-right:1px solid #222;flex-shrink:0;display:flex;flex-direction:column;overflow-y:auto}
-  .brand-box{padding:4px 18px 14px 18px;border-bottom:1px solid #222;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
-  .brand-left{display:flex;align-items:center;gap:6px}
-  .brand-text{font-family:Georgia,serif;font-size:21px;font-weight:bold;letter-spacing:1.5px;color:#D4AF37}
-  .brand-badge{background:#D4AF37;color:#0B0B0E;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:900}
-  #clock{font-size:12px;color:#8E8E9E}
-  .nav-item{display:flex;align-items:center;gap:12px;padding:11px 18px;color:#A4A4B0;font-size:14px;cursor:pointer;border-left:4px solid transparent;outline:none}
-  .nav-item.active,.nav-item:hover,.nav-item:focus{color:#F6E6B4;background:rgba(212,175,55,0.16);border-left-color:#D4AF37;font-weight:bold}
-  .nav-icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
-  .live-dot{width:8px;height:8px;background:#E53935;border-radius:50%;margin-left:auto}
-  .content{flex:1;padding:18px 24px 40px 24px;overflow-y:auto;height:100vh}
-  .hero{border-radius:14px;padding:24px 28px;margin-bottom:20px;background:linear-gradient(90deg,#14141B 40%,#2B210E 100%);border:1px solid rgba(212,175,55,0.3)}
-  .hero-title{font-family:Georgia,serif;font-size:28px;font-weight:bold;margin-bottom:6px}
-  .hero-sub{color:#C8C8D4;font-size:12px;letter-spacing:1.2px;margin-bottom:14px}
-  .btn-gold{background:#D4AF37;color:#0B0B0E;border:none;padding:9px 16px;border-radius:7px;font-weight:bold;font-size:13px;cursor:pointer;outline:none}
-  .btn-gold:focus,.btn-gold:hover{background:#F3D066}
+  body{background:#0B0B0E;color:#FFF;font-family:Arial,sans-serif;min-height:100vh;width:100vw;overflow-x:hidden}
+  .topbar{height:68px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;background:#070709;border-bottom:1px solid #1E1E26;position:relative;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-text{font-family:Georgia,serif;font-size:28px;font-weight:bold;letter-spacing:2px;color:#F2C94C;text-shadow:0 0 12px rgba(212,175,55,0.85),0 0 26px rgba(212,175,55,0.45)}
+  .brand-badge{background:linear-gradient(135deg,#F6E6B4,#D4AF37);color:#0B0B0E;padding:3px 9px;border-radius:6px;font-size:17px;font-weight:900;box-shadow:0 0 14px rgba(212,175,55,0.75)}
+  .topbar-right{display:flex;align-items:center;gap:16px;font-size:15px}
+  .premium-tag{color:#E6C15A;font-weight:bold;text-shadow:0 0 8px rgba(212,175,55,0.4)}
+  .avatar{width:34px;height:34px;border-radius:50%;border:2px solid #D4AF37;background:radial-gradient(circle,#3B3018,#16161D);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 10px rgba(212,175,55,0.4)}
+  .top-icon{width:18px;height:18px;stroke:#C8C8D4;fill:none;stroke-width:2;cursor:pointer}
+  .layout{display:flex;min-height:calc(100vh - 68px)}
+  .sidebar{width:210px;background:#111116;padding:16px 0;border-right:1px solid #1E1E26;flex-shrink:0;position:relative;z-index:15}
+  .nav-item{display:flex;align-items:center;gap:13px;padding:13px 20px;color:#A4A4B0;font-size:15px;cursor:pointer;border-left:4px solid transparent;user-select:none;transition:background 0.15s,color 0.15s}
+  .nav-item.active,.nav-item:hover,.nav-item:focus{color:#F6E6B4;background:linear-gradient(90deg,rgba(212,175,55,0.22),transparent);border-left-color:#D4AF37;font-weight:bold;outline:none}
+  .nav-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0;pointer-events:none}
+  .nav-item span{pointer-events:none}
+  .live-dot{width:8px;height:8px;background:#E53935;border-radius:50%;margin-left:auto;box-shadow:0 0 8px #E53935}
+  .content{flex:1;padding:20px 26px 46px 26px;overflow-y:auto}
+  .hero{position:relative;border-radius:14px;padding:30px 34px;margin-bottom:24px;overflow:hidden;border:1px solid rgba(212,175,55,0.35);background:linear-gradient(90deg,#0D0D12 36%,rgba(13,13,18,0.45) 70%,rgba(13,13,18,0.15) 100%),url('https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat}
+  .hero-title{font-family:Georgia,serif;font-size:34px;font-weight:bold;line-height:1.12;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,0.8)}
+  .hero-sub{color:#D4D4DF;font-size:12px;letter-spacing:1.4px;margin-bottom:12px}
+  .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .badge-pill{background:rgba(20,20,28,0.85);border:1px solid #4A4A5A;color:#E0E0EA;font-size:11px;padding:3px 9px;border-radius:5px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-gold{background:linear-gradient(135deg,#F2C94C,#D4AF37);color:#0B0B0E;border:none;padding:11px 20px;border-radius:7px;font-weight:bold;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(212,175,55,0.35)}
+  .btn-gold:hover,.btn-gold:focus{filter:brightness(1.1);outline:none}
+  .btn-dark{background:rgba(24,24,32,0.88);color:#F6E6B4;border:1px solid rgba(212,175,55,0.45);padding:11px 20px;border-radius:7px;font-weight:bold;font-size:13px;cursor:pointer}
+  .btn-dark:hover,.btn-dark:focus{border-color:#D4AF37;background:rgba(212,175,55,0.18);outline:none}
   .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-  .section-title{color:#D4AF37;font-size:14px;font-weight:bold;text-transform:uppercase}
-  .country-filter{display:none;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .country-btn{background:#16161D;color:#C8C8D4;border:1px solid #444;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer;outline:none}
-  .country-btn.active,.country-btn:focus,.country-btn:hover{background:#D4AF37;color:#0B0B0E;font-weight:bold;border-color:#D4AF37}
-  .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;margin-bottom:18px}
-  .row.grid-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-  .channel-card{min-width:210px;height:112px;background:#16161D;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;outline:none}
-  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;background:#211C12}
+  .section-title{color:#E6C15A;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px}
+  .country-filter{display:none;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .country-btn{background:#16161D;color:#C8C8D4;border:1px solid #3A3A48;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer}
+  .country-btn.active,.country-btn:hover,.country-btn:focus{background:#D4AF37;color:#0B0B0E;font-weight:bold;border-color:#D4AF37;outline:none}
+  .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;margin-bottom:20px}
+  .row.grid-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+  .channel-card{min-width:215px;height:118px;background:#15151C;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative}
+  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;background:#211C12;box-shadow:0 0 14px rgba(212,175,55,0.25);outline:none}
   .channel-top{display:flex;justify-content:space-between;align-items:center}
-  .country-tag{background:rgba(212,175,55,0.2);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:4px}
+  .country-tag{background:rgba(212,175,55,0.2);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px}
   .live-pill{background:#D92B2B;color:#FFF;font-size:9px;font-weight:bold;padding:3px 7px;border-radius:8px}
   .channel-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:142px}
   .channel-prog{font-size:11px;color:#9A9AA8;margin-top:2px}
-  .ch-logo-img{width:32px;height:22px;object-fit:contain;background:rgba(255,255,255,0.08);border-radius:4px;padding:2px}
-  .poster-card{min-width:185px;height:105px;border-radius:10px;background:#1B1B24;border:2px solid #262632;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;outline:none}
-  .poster-card:hover,.poster-card:focus{border-color:#D4AF37;background:#211C12}
-  .poster-title{font-size:14px;font-weight:bold}
-  .poster-meta{color:#D4AF37;font-size:11px;margin-top:4px}
+  .ch-logo-img{width:34px;height:24px;object-fit:contain;background:rgba(255,255,255,0.08);border-radius:4px;padding:2px}
+  .poster-card{min-width:195px;height:112px;border-radius:10px;border:2px solid #262632;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .poster-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1) 25%,rgba(0,0,0,0.88) 100%)}
+  .poster-card:hover,.poster-card:focus{border-color:#D4AF37;transform:translateY(-2px);outline:none}
+  .poster-info{position:relative;z-index:2}
+  .poster-title{font-size:14px;font-weight:bold;text-shadow:0 1px 4px #000}
+  .stars{color:#F2C94C;font-size:12px;margin-top:3px}
   .search-bar{display:none;margin-bottom:16px}
   .search-bar input{width:100%;padding:12px 16px;border-radius:8px;border:1px solid #D4AF37;background:#16161D;color:#FFF;font-size:15px;outline:none}
   .player-modal{display:none;position:fixed;inset:0;background:#000;z-index:999;flex-direction:column;justify-content:center;align-items:center}
@@ -54,82 +63,105 @@
   .loader-overlay{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;z-index:1001;pointer-events:none}
   .spinner{width:46px;height:46px;border:4px solid rgba(255,255,255,0.18);border-top-color:#FFF;border-radius:50%;animation:spin 0.85s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .player-osd{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px;background:linear-gradient(180deg,rgba(0,0,0,0.82) 0%,transparent 28%,transparent 70%,rgba(0,0,0,0.88) 100%);z-index:1002;transition:opacity 0.25s}
+  .player-osd{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px 24px;background:linear-gradient(180deg,rgba(0,0,0,0.82) 0%,transparent 28%,transparent 70%,rgba(0,0,0,0.88) 100%);z-index:1002;transition:opacity 0.25s}
   .osd-top{display:flex;justify-content:space-between;align-items:center}
   .osd-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
   .osd-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .osd-btn{background:rgba(24,24,32,0.88);color:#FFF;border:1px solid #444;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:bold;cursor:pointer;outline:none}
-  .osd-btn:hover,.osd-btn:focus{background:#D4AF37;color:#0B0B0E;border-color:#D4AF37}
+  .osd-btn{background:rgba(24,24,32,0.88);color:#FFF;border:1px solid #444;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:bold;cursor:pointer}
+  .osd-btn:hover,.osd-btn:focus{background:#D4AF37;color:#0B0B0E;border-color:#D4AF37;outline:none}
   .osd-select{background:rgba(24,24,32,0.88);color:#FFF;border:1px solid #444;padding:8px 10px;border-radius:7px;font-size:13px;outline:none}
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="brand"><span class="brand-text">LEGEMA</span><span class="brand-badge">TV</span></div>
+  <div class="topbar-right">
+    <span class="premium-tag">Premium</span>
+    <div class="avatar">👤</div>
+    <span id="clock">--:--</span>
+    <svg class="top-icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+    <svg class="top-icon" onclick="activarBuscador(document.getElementById('nav-buscar'))" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+  </div>
+</div>
+
 <div class="layout">
   <div class="sidebar">
-    <div class="brand-box">
-      <div class="brand-left"><span class="brand-text">LEGEMA</span><span class="brand-badge">TV</span></div>
-      <span id="clock">--:--</span>
-    </div>
-    <div class="nav-item" tabindex="0" onclick="activarBuscador(this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg><span>Buscar</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('inicio',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Inicio</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('vivo',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>TV en Vivo</span><span class="live-dot"></span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('peliculas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg><span>Películas</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('series',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg><span>Series</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('novelas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Novelas</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('anime',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anime</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('paises',this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg><span>Países</span></div>
-    <div class="nav-item" tabindex="0" onclick="filtrar('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
-    <div class="nav-item" tabindex="0" onclick="cargarPaisCombinado('ar','Argentina')"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
+    <div class="nav-item" id="nav-buscar" tabindex="0" onclick="activarBuscador(this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg><span>Buscar</span></div>
+    <div class="nav-item" id="nav-inicio" tabindex="0" onclick="filtrar('inicio',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Inicio</span></div>
+    <div class="nav-item" id="nav-vivo" tabindex="0" onclick="filtrar('vivo',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>TV en Vivo</span><span class="live-dot"></span></div>
+    <div class="nav-item" id="nav-peliculas" tabindex="0" onclick="filtrar('peliculas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg><span>Películas</span></div>
+    <div class="nav-item" id="nav-series" tabindex="0" onclick="filtrar('series',this)"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg><span>Series</span></div>
+    <div class="nav-item" id="nav-novelas" tabindex="0" onclick="filtrar('novelas',this)"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Novelas</span></div>
+    <div class="nav-item" id="nav-anime" tabindex="0" onclick="filtrar('anime',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anime</span></div>
+    <div class="nav-item" id="nav-favoritos" tabindex="0" onclick="filtrar('favoritos',this)"><svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoritos</span></div>
+    <div class="nav-item" id="nav-ajustes" tabindex="0" onclick="cargarTodosLosPaises(this)"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
   </div>
+
   <div class="content">
     <div class="search-bar" id="search-bar">
-      <input type="text" id="search-input" placeholder="Buscar canal, película, serie, novela o anime..." oninput="buscarGlobal(this.value)">
+      <input type="text" id="search-input" placeholder="Buscar película, serie, novela, anime o canal..." oninput="buscarGlobal(this.value)">
     </div>
+
     <div class="hero" id="hero-section">
-      <div class="hero-title">LA LEYENDA DEL DORADO</div>
-      <div class="hero-sub">SERIE ORIGINAL • 4K UHD • LATINOAMÉRICA</div>
-      <button class="btn-gold" onclick="reproducirDirecto('Señal Principal HD','https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">▶ VER AHORA</button>
+      <div class="hero-title">LA LEYENDA<br>DEL DORADO</div>
+      <div class="hero-sub">SERIE ORIGINAL • NUEVA TEMPORADA</div>
+      <div class="hero-badges">
+        <span class="badge-pill">4K UHD</span>
+        <span class="badge-pill">HDR</span>
+        <span class="badge-pill">16+</span>
+        <span class="badge-pill">Latinoamérica</span>
+        <span class="badge-pill">Español</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="reproducirDirecto('La Leyenda del Dorado • 4K UHD','https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">▶ VER AHORA</button>
+        <button class="btn-dark" onclick="filtrar('favoritos',document.getElementById('nav-favoritos'))">+ MI LISTA</button>
+      </div>
     </div>
+
     <div id="sec-vivo">
       <div class="section-header">
-        <div class="section-title" id="vivo-titulo">TV EN VIVO • CARGANDO...</div>
+        <div class="section-title" id="vivo-titulo">TV EN VIVO • LATINOAMÉRICA</div>
       </div>
       <div class="country-filter" id="country-filter">
-        <button class="country-btn" onclick="cambiarPais('all','Todos',this)">🌎 Todos</button>
-        <button class="country-btn active" onclick="cambiarPais('ar','Argentina',this)">🇦🇷 AR</button>
-        <button class="country-btn" onclick="cambiarPais('bo','Bolivia',this)">🇧🇴 BO</button>
-        <button class="country-btn" onclick="cambiarPais('br','Brasil',this)">🇧🇷 BR</button>
-        <button class="country-btn" onclick="cambiarPais('cl','Chile',this)">🇨🇱 CL</button>
-        <button class="country-btn" onclick="cambiarPais('co','Colombia',this)">🇨🇴 CO</button>
-        <button class="country-btn" onclick="cambiarPais('cr','Costa Rica',this)">🇨🇷 CR</button>
-        <button class="country-btn" onclick="cambiarPais('cu','Cuba',this)">🇨🇺 CU</button>
-        <button class="country-btn" onclick="cambiarPais('ec','Ecuador',this)">🇪🇨 EC</button>
-        <button class="country-btn" onclick="cambiarPais('sv','El Salvador',this)">🇸🇻 SV</button>
-        <button class="country-btn" onclick="cambiarPais('gt','Guatemala',this)">🇬🇹 GT</button>
-        <button class="country-btn" onclick="cambiarPais('hn','Honduras',this)">🇭🇳 HN</button>
-        <button class="country-btn" onclick="cambiarPais('mx','México',this)">🇲🇽 MX</button>
-        <button class="country-btn" onclick="cambiarPais('ni','Nicaragua',this)">🇳🇮 NI</button>
-        <button class="country-btn" onclick="cambiarPais('pa','Panamá',this)">🇵🇦 PA</button>
-        <button class="country-btn" onclick="cambiarPais('py','Paraguay',this)">🇵🇾 PY</button>
-        <button class="country-btn" onclick="cambiarPais('pe','Perú',this)">🇵🇪 PE</button>
-        <button class="country-btn" onclick="cambiarPais('do','Rep. Dominicana',this)">🇩🇴 DO</button>
-        <button class="country-btn" onclick="cambiarPais('uy','Uruguay',this)">🇺🇾 UY</button>
-        <button class="country-btn" onclick="cambiarPais('ve','Venezuela',this)">🇻🇪 VE</button>
+        <button class="country-btn active" onclick="seleccionarFiltroPais('all','Todos (19 Países)',this)">🌎 Todos</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('AR','Argentina',this)">🇦🇷 AR</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('BO','Bolivia',this)">🇧🇴 BO</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('BR','Brasil',this)">🇧🇷 BR</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('CL','Chile',this)">🇨🇱 CL</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('CO','Colombia',this)">🇨🇴 CO</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('CR','Costa Rica',this)">🇨🇷 CR</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('CU','Cuba',this)">🇨🇺 CU</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('EC','Ecuador',this)">🇪🇨 EC</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('SV','El Salvador',this)">🇸🇻 SV</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('GT','Guatemala',this)">🇬🇹 GT</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('HN','Honduras',this)">🇭🇳 HN</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('MX','México',this)">🇲🇽 MX</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('NI','Nicaragua',this)">🇳🇮 NI</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('PA','Panamá',this)">🇵🇦 PA</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('PY','Paraguay',this)">🇵🇾 PY</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('PE','Perú',this)">🇵🇪 PE</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('DO','Rep. Dominicana',this)">🇩🇴 DO</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('UY','Uruguay',this)">🇺🇾 UY</button>
+        <button class="country-btn" onclick="seleccionarFiltroPais('VE','Venezuela',this)">🇻🇪 VE</button>
       </div>
       <div class="row" id="canales-row"></div>
     </div>
+
     <div id="sec-peliculas">
       <div class="section-header"><div class="section-title">PELÍCULAS DESTACADAS</div></div>
       <div class="row" id="row-peliculas"></div>
     </div>
+
     <div id="sec-series">
       <div class="section-header"><div class="section-title">SERIES POPULARES</div></div>
       <div class="row" id="row-series"></div>
     </div>
+
     <div id="sec-novelas">
       <div class="section-header"><div class="section-title">NOVELAS</div></div>
       <div class="row" id="row-novelas"></div>
     </div>
+
     <div id="sec-anime">
       <div class="section-header"><div class="section-title">ANIME</div></div>
       <div class="row" id="row-anime"></div>
@@ -146,7 +178,7 @@
   <div class="player-osd" id="player-osd">
     <div class="osd-top">
       <div>
-        <strong id="player-title" style="color:#D4AF37;font-size:17px;">Canal</strong>
+        <strong id="player-title" style="color:#F2C94C;font-size:17px;">Canal</strong>
         <div id="player-status" style="font-size:12px;color:#CCC;">En vivo • Flechas Arriba/Abajo para Zapping</div>
       </div>
       <button class="osd-btn" onclick="event.stopPropagation();cerrarReproductor()">✕ CERRAR</button>
@@ -170,104 +202,34 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
-  let todosLosCanales=[], canalesMostrados=[], indiceCanalActual=-1, hls=null, osdTimer=null;
-  const freeTvMap={ar:'argentina',bo:'bolivia',br:'brazil',cl:'chile',co:'colombia',cr:'costa_rica',cu:'cuba',ec:'ecuador',sv:'el_salvador',gt:'guatemala',hn:'honduras',mx:'mexico',ni:'nicaragua',pa:'panama',py:'paraguay',pe:'peru',do:'dominican_republic',uy:'uruguay',ve:'venezuela'};
+  let todosLosCanales=[], canalesMostrados=[], paisActual='all', indiceCanalActual=-1, hls=null, osdTimer=null;
+
+  const paisesConfig=[
+    {cod:'AR',nom:'Argentina',flag:'🇦🇷',ftv:'argentina',org:'ar'},
+    {cod:'BO',nom:'Bolivia',flag:'🇧🇴',ftv:'bolivia',org:'bo'},
+    {cod:'BR',nom:'Brasil',flag:'🇧🇷',ftv:'brazil',org:'br'},
+    {cod:'CL',nom:'Chile',flag:'🇨🇱',ftv:'chile',org:'cl'},
+    {cod:'CO',nom:'Colombia',flag:'🇨🇴',ftv:'colombia',org:'co'},
+    {cod:'CR',nom:'Costa Rica',flag:'🇨🇷',ftv:'costa_rica',org:'cr'},
+    {cod:'CU',nom:'Cuba',flag:'🇨🇺',ftv:'cuba',org:'cu'},
+    {cod:'EC',nom:'Ecuador',flag:'🇪🇨',ftv:'ecuador',org:'ec'},
+    {cod:'SV',nom:'El Salvador',flag:'🇸🇻',ftv:'el_salvador',org:'sv'},
+    {cod:'GT',nom:'Guatemala',flag:'🇬🇹',ftv:'guatemala',org:'gt'},
+    {cod:'HN',nom:'Honduras',flag:'🇭🇳',ftv:'honduras',org:'hn'},
+    {cod:'MX',nom:'México',flag:'🇲🇽',ftv:'mexico',org:'mx'},
+    {cod:'NI',nom:'Nicaragua',flag:'🇳🇮',ftv:'nicaragua',org:'ni'},
+    {cod:'PA',nom:'Panamá',flag:'🇵🇦',ftv:'panama',org:'pa'},
+    {cod:'PY',nom:'Paraguay',flag:'🇵🇾',ftv:'paraguay',org:'py'},
+    {cod:'PE',nom:'Perú',flag:'🇵🇪',ftv:'peru',org:'pe'},
+    {cod:'DO',nom:'Rep. Dominicana',flag:'🇩🇴',ftv:'dominican_republic',org:'do'},
+    {cod:'UY',nom:'Uruguay',flag:'🇺🇾',ftv:'uruguay',org:'uy'},
+    {cod:'VE',nom:'Venezuela',flag:'🇻🇪',ftv:'venezuela',org:'ve'}
+  ];
 
   const catalogoVOD={
     peliculas:[
-      {titulo:'Horizonte Perdido',meta:'Acción • HD',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
-      {titulo:'Código Sombra',meta:'Suspenso • HD',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
-    ],
-    series:[
-      {titulo:'Imperio del Sur',meta:'Drama • T1',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
-      {titulo:'La Casa de Oro',meta:'Aventura • T2',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
-    ],
-    novelas:[
-      {titulo:'Pasión sin Fronteras',meta:'Novela • Capítulos',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
-      {titulo:'Secretos de Familia',meta:'Novela • Estreno',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
-    ],
-    anime:[
-      {titulo:'Guerreros del Alba',meta:'Anime • Sub/Lat',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
-      {titulo:'Crónicas Estelares',meta:'Anime • HD',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
-    ]
-  };
-
-  setInterval(()=>{const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
-
-  function renderizarVOD(tipo,filtro=''){
-    const cont=document.getElementById('row-'+tipo);
-    cont.innerHTML='';
-    catalogoVOD[tipo].filter(x=>!filtro||x.titulo.toLowerCase().includes(filtro)).forEach(item=>{
-      const d=document.createElement('div');
-      d.className='poster-card';d.tabIndex=0;
-      d.onclick=()=>reproducirDirecto(item.titulo,item.url);
-      d.innerHTML='<div class="poster-title">'+item.titulo+'</div><div class="poster-meta">'+item.meta+'</div>';
-      cont.appendChild(d);
-    });
-  }
-
-  function marcarMenu(el){
-    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
-    if(el)el.classList.add('active');
-  }
-
-  function activarBuscador(el){
-    marcarMenu(el);
-    document.getElementById('search-bar').style.display='block';
-    document.getElementById('country-filter').style.display='none';
-    document.getElementById('hero-section').style.display='none';
-    ['sec-vivo','sec-peliculas','sec-series','sec-novelas','sec-anime'].forEach(id=>document.getElementById(id).style.display='block');
-    document.getElementById('canales-row').classList.remove('grid-mode');
-    document.getElementById('search-input').focus();
-  }
-
-  function filtrar(sec,el){
-    marcarMenu(el);
-    document.getElementById('search-bar').style.display='none';
-    document.getElementById('search-input').value='';
-    buscarGlobal('');
-    document.getElementById('country-filter').style.display=(sec==='paises')?'flex':'none';
-    document.getElementById('hero-section').style.display=(sec==='inicio')?'block':'none';
-    document.getElementById('sec-vivo').style.display=(sec==='inicio'||sec==='vivo'||sec==='paises')?'block':'none';
-    document.getElementById('sec-peliculas').style.display=(sec==='inicio'||sec==='peliculas')?'block':'none';
-    document.getElementById('sec-series').style.display=(sec==='inicio'||sec==='series'||sec==='favoritos')?'block':'none';
-    document.getElementById('sec-novelas').style.display=(sec==='inicio'||sec==='novelas')?'block':'none';
-    document.getElementById('sec-anime').style.display=(sec==='inicio'||sec==='anime')?'block':'none';
-    document.getElementById('canales-row').classList.toggle('grid-mode',sec==='vivo'||sec==='paises');
-  }
-
-  function cambiarPais(cod,nombre,btn){
-    document.querySelectorAll('.country-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    cargarPaisCombinado(cod,nombre);
-  }
-
-  function renderizarCanales(lista){
-    canalesMostrados=lista;
-    const row=document.getElementById('canales-row');
-    row.innerHTML='';
-    lista.forEach((c,idx)=>{
-      const d=document.createElement('div');
-      d.className='channel-card';d.tabIndex=0;
-      d.onclick=()=>abrirCanalPorIndice(idx);
-      const lg=c.logo?'<img class="ch-logo-img" src="'+c.logo+'" onerror="this.style.display=\'none\'">':'';
-      d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.grupo+'</span><span class="live-pill">• EN VIVO</span></div><div class="channel-bottom"><div><div class="channel-name">'+c.nombre+'</div><div class="channel-prog">'+c.fuente+'</div></div>'+lg+'</div>';
-      row.appendChild(d);
-    });
-  }
-
-  function buscarGlobal(q){
-    q=q.toLowerCase().trim();
-    renderizarCanales(q?todosLosCanales.filter(c=>c.nombre.toLowerCase().includes(q)||c.grupo.toLowerCase().includes(q)):todosLosCanales);
-    ['peliculas','series','novelas','anime'].forEach(t=>renderizarVOD(t,q));
-  }
-
-  function parsearM3U(txt,fuente){
-    const ls=txt.split('\n');const res=[];let act={nombre:'',logo:'',grupo:'LATAM'};
-    ls.forEach(l=>{
-      l=l.trim();
-      if(l.startsWith('#EXTINF')){
-        const lm=l.match(/tvg-logo="([^"]*)"/);
-        const gm=l.match(/group-title="([^"]*)"/);
-        const p=l.split(',');
-        act={nombre:(p[p.length-1]||'Canal TV').trim(),logo:lm?lm[1]:'',grupo:gm&&gm[1]?gm[1
+      {titulo:'Horizonte Perdido',stars:'★★★★★',img:'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=75',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
+      {titulo:'Código Sombra',stars:'★★★★★',img:'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=500&q=75',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
+      {titulo:'Frontera de Fuego',stars:'★★★★☆',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=75',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
+      {titulo:'Guardianes del Cosmos',stars:'★★★★★',img:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=75',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
+      {titulo:'El Último Vuelo',stars:'★★★★★',img:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=500&q=75',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.
