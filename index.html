@@ -4,18 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEGEMA TV</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
-  :root {
-    --bg-main: #0B0B0E;
-    --bg-sidebar: #131318;
-    --bg-card: #16161D;
-    --gold: #D4AF37;
-    --gold-light: #F3D066;
-    --text-main: #FFFFFF;
-    --text-muted: #A4A4B0;
-  }
-
   * {
     box-sizing: border-box;
     margin: 0;
@@ -23,142 +12,138 @@
     user-select: none;
   }
 
-  body {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  html, body {
+    background-color: #0B0B0E;
+    color: #FFFFFF;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     overflow: hidden;
-    height: 100vh;
-    width: 100vw;
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
     display: flex;
     flex-direction: column;
   }
 
   /* BARRA SUPERIOR */
   .topbar {
-    height: 76px;
+    height: 74px;
     padding: 0 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(180deg, #060608 0%, #0B0B0E 100%);
+    background: #070709;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    z-index: 10;
+    flex-shrink: 0;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .brand-text {
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 32px;
     font-weight: 700;
-    letter-spacing: 2.5px;
-    background: linear-gradient(180deg, #F6E08D 0%, #D4AF37 50%, #9E7B1C 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.25));
+    letter-spacing: 2px;
+    color: #D4AF37;
+    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
   }
 
   .brand-badge {
     background: linear-gradient(180deg, #F5D571 0%, #C49722 60%, #8C6A12 100%);
     color: #0B0B0E;
-    padding: 3px 10px;
-    border-radius: 7px;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    font-size: 22px;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 21px;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 22px rgba(212, 175, 55, 0.5), inset 0 1px 1px rgba(255,255,255,0.65);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.55);
   }
 
   .topbar-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     font-size: 16px;
   }
 
   .premium-tag {
-    color: var(--gold);
+    color: #D4AF37;
     font-weight: 600;
   }
 
   .avatar {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 2px solid var(--gold);
-    background: radial-gradient(circle at 35% 30%, #424252, #181820);
+    border: 2px solid #D4AF37;
+    background: #1E1E28;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
   }
 
   .avatar svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     fill: #E5C45C;
   }
 
   .clock {
-    font-weight: 500;
     color: #E2E2EA;
     font-size: 17px;
   }
 
   .top-icon {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     stroke: #C8C8D4;
     fill: none;
     stroke-width: 1.7;
-    cursor: pointer;
   }
 
   /* CONTENEDOR PRINCIPAL */
   .layout {
     display: flex;
     flex: 1;
-    height: calc(100vh - 76px);
+    height: calc(100% - 74px);
     overflow: hidden;
   }
 
-  /* BARRA LATERAL IZQUIERDA */
+  /* BARRA LATERAL */
   .sidebar {
-    width: 240px;
-    background-color: var(--bg-sidebar);
+    width: 235px;
+    background-color: #131318;
     padding: 20px 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 5px;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
   }
 
   .nav-item {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 28px;
-    color: var(--text-muted);
-    font-size: 17px;
-    font-weight: 400;
+    gap: 15px;
+    padding: 13px 26px;
+    color: #A4A4B0;
+    font-size: 16px;
     cursor: pointer;
     border-left: 4px solid transparent;
-    transition: all 0.15s ease;
     outline: none;
   }
 
   .nav-icon {
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
     stroke: #8A8A9A;
     fill: none;
-    stroke-width: 1.6;
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;
@@ -168,28 +153,535 @@
   .nav-item:focus,
   .nav-item.active {
     color: #F6E6B4;
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.03) 75%, transparent 100%);
-    border-left: 4px solid var(--gold);
-  }
-
-  .nav-item.active {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.25) 0%, transparent 100%);
+    border-left: 4px solid #D4AF37;
     font-weight: 600;
   }
 
   .nav-item:hover .nav-icon,
   .nav-item:focus .nav-icon,
   .nav-item.active .nav-icon {
-    stroke: var(--gold-light);
+    stroke: #F3D066;
   }
 
   .nav-item.active .icon-home {
-    fill: var(--gold-light);
-    stroke: var(--gold-light);
+    fill: #F3D066;
   }
 
   .live-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     background-color: #E53935;
     border-radius: 50%;
-    
+    margin-left: auto;
+    box-shadow: 0 0 8px #E53935;
+  }
+
+  /* ÁREA DERECHA */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 32px 48px 32px;
+  }
+
+  /* BANNER HERO */
+  .hero {
+    border-radius: 16px;
+    padding: 32px 38px;
+    margin-bottom: 26px;
+    background: linear-gradient(90deg, #0B0B0E 35%, rgba(28, 22, 12, 0.85) 70%, #1E1910 100%);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  .hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 38px;
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+  }
+
+  .hero-sub {
+    color: #C8C8D4;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(11, 11, 14, 0.75);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #D6D6E0;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #F3D066 0%, #C49722 100%);
+    color: #0B0B0E;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .btn-gold:focus, .btn-gold:hover {
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.7);
+  }
+
+  .btn-dark {
+    background: rgba(22, 22, 29, 0.9);
+    color: #F3D066;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* TÍTULOS DE SECCIÓN */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    color: #D4AF37;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .country-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .country-btn {
+    background: #16161D;
+    color: #C8C8D4;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .country-btn.active, .country-btn:hover {
+    background: #D4AF37;
+    color: #0B0B0E;
+    font-weight: 700;
+  }
+
+  .row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 4px 2px 16px 2px;
+    margin-bottom: 18px;
+  }
+
+  /* GRILLA CUANDO SE ENTRA A TV EN VIVO */
+  .row.grid-mode {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    overflow-x: visible;
+  }
+
+  /* TARJETAS TV EN VIVO */
+  .channel-card {
+    min-width: 230px;
+    height: 130px;
+    background: linear-gradient(160deg, #191922 0%, #111116 100%);
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+  }
+
+  .channel-card:hover,
+  .channel-card:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.42), inset 0 0 18px rgba(212, 175, 55, 0.12);
+    background: linear-gradient(160deg, #252015 0%, #121217 100%);
+  }
+
+  .channel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .country-tag {
+    background: rgba(212, 175, 55, 0.18);
+    color: #F3D066;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .live-pill {
+    background: #D92B2B;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .channel-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .channel-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 155px;
+  }
+
+  .channel-prog {
+    font-size: 11px;
+    color: #9A9AA8;
+    margin-top: 2px;
+  }
+
+  .ch-logo-img {
+    width: 34px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    padding: 2px;
+  }
+
+  /* PELÍCULAS Y SERIES */
+  .poster-card {
+    min-width: 205px;
+    height: 115px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #24242E, #121218);
+    border: 2px solid rgba(255,255,255,0.08);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .poster-card:hover,
+  .poster-card:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  }
+
+  .poster-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .stars {
+    color: #D4AF37;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  /* BUSCADOR */
+  .search-bar {
+    display: none;
+    margin-bottom: 18px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #D4AF37;
+    background: #16161D;
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+  }
+
+  /* REPRODUCTOR */
+  .player-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 100;
+    flex-direction: column;
+  }
+
+  .player-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 28px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 101;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-text">LEGEMA</span>
+      <span class="brand-badge">TV</span>
+    </div>
+    <div class="topbar-right">
+      <span class="premium-tag">Premium</span>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <span class="clock" id="clock">21:15</span>
+      <svg class="top-icon" viewBox="0 0 24 24">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+        <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <circle cx="12" cy="20" r="1" fill="#C8C8D4"/>
+      </svg>
+      <svg class="top-icon" style="cursor:pointer;" onclick="toggleBuscador()" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="20" y1="20" x2="16.35" y2="16.35"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="nav-item" tabindex="0" onclick="toggleBuscador(this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+        <span>Buscar</span>
+      </div>
+
+      <div class="nav-item active" tabindex="0" onclick="filtrar('inicio', this)">
+        <svg class="nav-icon icon-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Inicio</span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="filtrar('vivo', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>TV en Vivo</span>
+        <span class="live-dot"></span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="filtrar('peliculas', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg>
+        <span>Películas</span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="filtrar('series', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><polyline points="8 3 12 7 16 3"/></svg>
+        <span>Series</span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="filtrar('paises', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>
+        <span>Países</span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="filtrar('favoritos', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Favoritos</span>
+      </div>
+
+      <div class="nav-item" tabindex="0" onclick="cargarDesdeGithub('https://iptv-org.github.io/iptv/languages/spa.m3u', 'Todos')">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Actualizar Lista</span>
+      </div>
+    </nav>
+
+    <main class="content">
+      <!-- BUSCADOR EN VIVO -->
+      <div class="search-bar" id="search-bar">
+        <input type="text" id="search-input" placeholder="Buscar canal (ej: TN, Telefe, Noticias, Deportes...)" oninput="buscarCanal(this.value)">
+      </div>
+
+      <section class="hero" id="hero-section">
+        <h1 class="hero-title">LA LEYENDA<br>DEL DORADO</h1>
+        <div class="hero-sub">SERIE ORIGINAL • NUEVA TEMPORADA</div>
+        <div class="badges">
+          <span class="badge">4K UHD</span>
+          <span class="badge">HDR</span>
+          <span class="badge">16+</span>
+          <span class="badge">Latinoamérica</span>
+          <span class="badge">Español</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-gold" tabindex="0" onclick="reproducir('Señal Destacada', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">▶ VER AHORA</button>
+          <button class="btn-dark" tabindex="0" onclick="alert('Agregado a Mi Lista')">+ MI LISTA</button>
+        </div>
+      </section>
+
+      <!-- TV EN VIVO CON CARGA AUTOMÁTICA DE GITHUB IPTV-ORG -->
+      <div id="sec-vivo">
+        <div class="section-header">
+          <div class="section-title" id="vivo-titulo">TV EN VIVO • LATINOAMÉRICA (CARGANDO...)</div>
+          <div class="country-filter">
+            <button class="country-btn active" onclick="cambiarPais('https://iptv-org.github.io/iptv/languages/spa.m3u', 'Todos', this)">Todos</button>
+            <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/ar.m3u', 'Argentina', this)">🇦🇷 AR</button>
+            <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/mx.m3u', 'México', this)">🇲🇽 MX</button>
+            <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/co.m3u', 'Colombia', this)">🇨🇴 CO</button>
+            <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/cl.m3u', 'Chile', this)">🇨🇱 CL</button>
+            <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/pe.m3u', 'Perú', this)">🇵🇪 PE</button>
+          </div>
+        </div>
+        <div class="row" id="canales-row"></div>
+      </div>
+
+      <!-- PELÍCULAS DESTACADAS -->
+      <div id="sec-peliculas">
+        <div class="section-header"><div class="section-title">PELÍCULAS DESTACADAS</div></div>
+        <div class="row">
+          <div class="poster-card" tabindex="0" onclick="reproducir('Horizonte Perdido', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+            <div class="poster-title">Horizonte Perdido</div><div class="stars">★★★★★</div>
+          </div>
+          <div class="poster-card" tabindex="0" onclick="reproducir('Código Sombra', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+            <div class="poster-title">Código Sombra</div><div class="stars">★★★★★</div>
+          </div>
+          <div class="poster-card" tabindex="0" onclick="reproducir('Frontera Norte', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+            <div class="poster-title">Frontera Norte</div><div class="stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERIES POPULARES -->
+      <div id="sec-series">
+        <div class="section-header"><div class="section-title">SERIES POPULARES</div></div>
+        <div class="row">
+          <div class="poster-card" tabindex="0" onclick="reproducir('Imperio del Sur', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+            <div class="poster-title">Imperio del Sur</div><div class="stars">★★★★★</div>
+          </div>
+          <div class="poster-card" tabindex="0" onclick="reproducir('La Casa de Oro', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+            <div class="poster-title">La Casa de Oro</div><div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- REPRODUCTOR -->
+  <div class="player-modal" id="player-modal">
+    <div class="player-header">
+      <h2 id="player-title" style="color: #D4AF37;">Reproduciendo...</h2>
+      <button class="btn-gold" tabindex="0" onclick="cerrarReproductor()">✕ CERRAR</button>
+    </div>
+    <video id="video-player" controls autoplay playsinline></video>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
+<script>
+  let todosLosCanales = [];
+
+  function actualizarReloj() {
+    const ahora = new Date();
+    const h = String(ahora.getHours()).padStart(2, '0');
+    const m = String(ahora.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = h + ':' + m;
+  }
+  setInterval(actualizarReloj, 1000);
+  actualizarReloj();
+
+  function marcarActivo(el) {
+    if (!el) return;
+    document.querySelectorAll('.nav-item').forEach(function(i) { i.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  function toggleBuscador(el) {
+    if (el) marcarActivo(el);
+    const bar = document.getElementById('search-bar');
+    bar.style.display = (bar.style.display === 'block') ? 'none' : 'block';
+    if (bar.style.display === 'block') {
+      document.getElementById('search-input').focus();
+    }
+  }
+
+  function filtrar(seccion, el) {
+    marcarActivo(el);
+    const row = document.getElementById('canales-row');
+    document.getElementById('hero-section').style.display = (seccion === 'inicio') ? 'block' : 'none';
+    document.getElementById('sec-vivo').style.display = (seccion === 'inicio' || seccion === 'vivo' || seccion === 'paises') ? 'block' : 'none';
+    document.getElementById('sec-peliculas').style.display = (seccion === 'inicio' || seccion === 'peliculas') ? 'block' : 'none';
+    document.getElementById('sec-series').style.display = (seccion === 'inicio' || seccion === 'series' || seccion === 'favoritos') ? 'block' : 'none';
+
+    if (seccion === 'vivo' || seccion === 'paises') {
+      row.classList.add('grid-mode');
+    } else {
+      row.classList.remove('grid-mode');
+    }
+  }
+
+  function cambiarPais(url, nombre, btn) {
+    document.querySelectorAll('.country-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    cargarDesdeGithub(url, nombre);
+  }
+
+  function renderizarCanales(lista) {
+    const row = document.getElementById('canales-row');
+    row.innerHTML = '';
+    const limite = lista.slice(0, 120);
+
+    limite.forEach(function(canal) {
+      const card = document.createElement('div');
+      card.className = 'channel-card';
+      card.tabIndex = 0;
+      card.onclick = function() { reproducir(canal.nombre, canal.url); };
+
+      const logoHtml = canal.logo
+        ? '<img class="ch-logo-img" src="' + canal.logo + '" onerror="this.style.display=\'none\'">'
+        : '';
+
+      card.innerHTML =
+        '<div class="channel-top">' +
+          '<span class="country-tag">' + canal.grupo
