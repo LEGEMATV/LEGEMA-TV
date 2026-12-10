@@ -77,11 +77,26 @@
       <div class="section-header">
         <div class="section-title" id="vivo-titulo">TV EN VIVO • CARGANDO...</div>
         <div class="country-filter">
-          <button class="country-btn active" onclick="cambiarPais('https://iptv-org.github.io/iptv/languages/spa.m3u','Todos',this)">Todos</button>
-          <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/ar.m3u','Argentina',this)">🇦🇷 AR</button>
-          <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/mx.m3u','México',this)">🇲🇽 MX</button>
-          <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/co.m3u','Colombia',this)">🇨🇴 CO</button>
-          <button class="country-btn" onclick="cambiarPais('https://iptv-org.github.io/iptv/countries/cl.m3u','Chile',this)">🇨🇱 CL</button>
+          <button class="country-btn active" onclick="cambiarPais('https://iptv-org.github.io/iptv/languages/spa.m3u','Todos',this)">🌎 Todos</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_argentina.m3u8','Argentina',this)">🇦🇷 AR</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_bolivia.m3u8','Bolivia',this)">🇧🇴 BO</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8','Brasil',this)">🇧🇷 BR</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_chile.m3u8','Chile',this)">🇨🇱 CL</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_colombia.m3u8','Colombia',this)">🇨🇴 CO</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_costa_rica.m3u8','Costa Rica',this)">🇨🇷 CR</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_cuba.m3u8','Cuba',this)">🇨🇺 CU</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ecuador.m3u8','Ecuador',this)">🇪🇨 EC</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_el_salvador.m3u8','El Salvador',this)">🇸🇻 SV</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_guatemala.m3u8','Guatemala',this)">🇬🇹 GT</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_honduras.m3u8','Honduras',this)">🇭🇳 HN</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_mexico.m3u8','México',this)">🇲🇽 MX</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_nicaragua.m3u8','Nicaragua',this)">🇳🇮 NI</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_panama.m3u8','Panamá',this)">🇵🇦 PA</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_paraguay.m3u8','Paraguay',this)">🇵🇾 PY</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_peru.m3u8','Perú',this)">🇵🇪 PE</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_dominican_republic.m3u8','Rep. Dominicana',this)">🇩🇴 DO</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_uruguay.m3u8','Uruguay',this)">🇺🇾 UY</button>
+          <button class="country-btn" onclick="cambiarPais('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_venezuela.m3u8','Venezuela',this)">🇻🇪 VE</button>
         </div>
       </div>
       <div class="row" id="canales-row"></div>
@@ -122,6 +137,7 @@
   let hls=null;
   function reproducir(titulo,url){document.getElementById('player-title').textContent=titulo;document.getElementById('player-status').textContent='Conectando...';document.getElementById('player-modal').style.display='flex';const v=document.getElementById('video-player');if(hls){hls.destroy();hls=null;}if(typeof Hls!=='undefined'&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>{document.getElementById('player-status').textContent='En vivo';v.play();});hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)document.getElementById('player-status').textContent='Señal caída en origen, probá otro canal.';});}else{v.src=url;v.play();}}
   function cerrarReproductor(){const v=document.getElementById('video-player');v.pause();v.src='';if(hls){hls.destroy();hls=null;}document.getElementById('player-modal').style.display='none';}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){if(document.getElementById('player-modal').style.display==='flex')cerrarReproductor();}});
   window.onload=()=>cargarDesdeGithub('https://iptv-org.github.io/iptv/languages/spa.m3u','Latinoamérica');
 </script>
 </body>
