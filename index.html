@@ -36,18 +36,17 @@
   .country-btn.active,.country-btn:hover{background:#D4AF37;color:#0B0B0E;font-weight:bold;border-color:#D4AF37}
   .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;margin-bottom:20px}
   .row.grid-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-  .channel-card{min-width:215px;height:122px;background:#15151C;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden}
-  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;background:#211C12;outline:none}
-  .preview-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
+  .channel-card{min-width:215px;height:122px;border-radius:10px;padding:12px;border:2px solid #262632;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center}
+  .channel-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,14,0.45) 0%,rgba(11,11,14,0.88) 100%);z-index:1}
+  .channel-card:hover,.channel-card:focus{border-color:#D4AF37;outline:none}
+  .channel-card:hover::before{background:linear-gradient(180deg,rgba(33,28,18,0.35) 0%,rgba(11,11,14,0.82) 100%)}
   .channel-top,.channel-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
   .channel-bottom{align-items:flex-end;gap:8px}
-  .country-tag{background:rgba(15,15,22,0.85);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px;border:1px solid rgba(212,175,55,0.35)}
-  .prev-btn{background:rgba(15,15,22,0.85);color:#FFF;border:1px solid #555;font-size:10px;padding:2px 6px;border-radius:5px;cursor:pointer}
-  .prev-btn:hover{border-color:#D4AF37;color:#F2C94C}
+  .country-tag{background:rgba(15,15,22,0.88);color:#F3D066;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:4px;border:1px solid rgba(212,175,55,0.4)}
   .live-pill{background:#D92B2B;color:#FFF;font-size:9px;font-weight:bold;padding:3px 7px;border-radius:8px}
-  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:138px;text-shadow:0 1px 4px #000}
-  .channel-prog{font-size:11px;color:#B8B8C6;margin-top:2px;text-shadow:0 1px 4px #000}
-  .ch-logo-img{width:34px;height:24px;object-fit:contain;background:rgba(255,255,255,0.12);border-radius:4px;padding:2px}
+  .channel-name{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:142px;text-shadow:0 1px 4px #000}
+  .channel-prog{font-size:11px;color:#D0D0DC;margin-top:2px;text-shadow:0 1px 4px #000}
+  .ch-logo-img{width:36px;height:25px;object-fit:contain;background:rgba(255,255,255,0.16);border-radius:4px;padding:2px}
   .poster-card{min-width:190px;height:110px;border-radius:10px;border:2px solid #262632;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;background-size:cover;background-position:center;position:relative;overflow:hidden}
   .poster-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1) 25%,rgba(0,0,0,0.88) 100%)}
   .poster-card:hover{border-color:#D4AF37}
@@ -94,8 +93,8 @@
         <button class="btn-gold" onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">▶ VER AHORA</button>
         <button class="btn-dark" onclick="ver('favoritos',this)">+ MI LISTA</button>
       </div>
- </div>
-     <div id="sec-vivo">
+    </div>
+        <div id="sec-vivo">
       <div class="section-header"><div class="section-title" id="vivo-titulo">TV EN VIVO • LATINOAMÉRICA</div></div>
       <div class="country-filter" id="country-filter">
         <button class="country-btn" onclick="selPais('all','','Todo',this)">🌎 Todo</button>
@@ -161,11 +160,16 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
-let canales=[], lista=[], idx=-1, hls=null, pHls=null, tOsd=null, tPrev=null;
-const topAR=['telefe','trece','america','a24','tn','todo noticias','c5n','tv publica','canal 9','elnueve','cronica','canal 26'];
+let canales=[], lista=[], idx=-1, hls=null, tOsd=null;
+const topAR=['telefe','el trece','trece','america','a24','todo noticias','tn','c5n','el nueve','elnueve','canal 9','tv publica','cronica','canal 26','ln+','tyc'];
+const fondosTV=[
+  'https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=420&q=65',
+  'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=420&q=65',
+  'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=420&q=65',
+  'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=420&q=65'
+];
 setInterval(()=>{const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 function ver(s,el){
-  limpiarPreview();
   document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
   if(el)el.classList.add('active');
   document.getElementById('search-bar').style.display=(s==='buscar')?'block':'none';
@@ -179,42 +183,31 @@ function ver(s,el){
   document.getElementById('canales-row').classList.toggle('grid-mode',s==='vivo');
 }
 function selPais(o,f,n,b){document.querySelectorAll('.country-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cargarPais(o,f,n);}
-function limpiarPreview(){clearTimeout(tPrev);if(pHls){pHls.destroy();pHls=null;}document.querySelectorAll('.preview-vid').forEach(v=>{v.pause();v.remove();});}
-function iniciarPreview(card,url){
-  limpiarPreview();
-  const v=document.createElement('video');v.className='preview-vid';v.muted=true;v.autoplay=true;v.playsInline=true;
-  card.prepend(v);
-  if(window.Hls&&Hls.isSupported()){pHls=new Hls({capLevelToPlayerSize:true});pHls.loadSource(url);pHls.attachMedia(v);pHls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));}
-  else{v.src=url;v.play().catch(()=>{});}
-}
 function pintar(arr){
-  limpiarPreview();lista=arr;const r=document.getElementById('canales-row');r.innerHTML='';
+  lista=arr;const r=document.getElementById('canales-row');r.innerHTML='';
   arr.slice(0,220).forEach((c,i)=>{
     const d=document.createElement('div');d.className='channel-card';d.tabIndex=0;
-    d.onclick=()=>{limpiarPreview();idx=i;document.getElementById('osd-nom').textContent=(i+1)+'. '+c.n;play(c.u);};
-    d.onmouseenter=()=>{tPrev=setTimeout(()=>iniciarPreview(d,c.u),450);};
-    d.onmouseleave=limpiarPreview;
-    d.onfocus=()=>{tPrev=setTimeout(()=>iniciarPreview(d,c.u),450);};
-    d.onblur=limpiarPreview;
-    d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.g+'</span><div style="display:flex;gap:5px;align-items:center"><button class="prev-btn" onclick="event.stopPropagation();iniciarPreview(this.closest(\'.channel-card\'),\''+c.u+'\')">👁</button><span class="live-pill">• VIVO</span></div></div><div class="channel-bottom"><div><div class="channel-name">'+c.n+'</div><div class="channel-prog">'+c.s+'</div></div>'+(c.l?'<img class="ch-logo-img" src="'+c.l+'" onerror="this.style.display=\'none\'">':'')+'</div>';
+    d.style.backgroundImage='url("'+(c.l||fondosTV[i%fondosTV.length])+'")';
+    d.onclick=()=>{idx=i;document.getElementById('osd-nom').textContent=(i+1)+'. '+c.n;play(c.u);};
+    d.innerHTML='<div class="channel-top"><span class="country-tag">'+c.g+'</span><span class="live-pill">• EN VIVO</span></div><div class="channel-bottom"><div><div class="channel-name">'+c.n+'</div><div class="channel-prog">'+c.s+'</div></div>'+(c.l?'<img class="ch-logo-img" src="'+c.l+'" onerror="this.style.display=\'none\'">':'')+'</div>';
     r.appendChild(d);
   });
 }
 function buscar(q){q=q.toLowerCase().trim();pintar(q?canales.filter(c=>c.n.toLowerCase().includes(q)):canales);}
 function parsear(txt,et,src){const out=[];let act={n:'',l:''};txt.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('#EXTINF')){const m=l.match(/tvg-logo="([^"]*)"/);const p=l.split(',');act={n:(p[p.length-1]||'Canal').trim(),l:m?m[1]:''};}else if(l.startsWith('https://'))out.push({n:act.n,l:act.l,g:et,s:src,u:l});});return out;}
+function rankAR(nombre){const n=nombre.toLowerCase();const i=topAR.findIndex(k=>n.includes(k));return i===-1?999:i;}
 async function cargarPais(org,ftv,et){
   document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' (CARGANDO...)';
   const urls=org==='all'?[{u:'https://iptv-org.github.io/iptv/languages/spa.m3u',s:'IPTV-org'},{u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',s:'Free-TV HD'}]:[{u:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_'+ftv+'.m3u8',s:'Free-TV HD'},{u:'https://iptv-org.github.io/iptv/countries/'+org+'.m3u',s:'IPTV-org'}];
   const res=await Promise.allSettled(urls.map(x=>fetch(x.u).then(r=>r.ok?r.text():'').then(t=>parsear(t,et,x.s))));
   const vistos=new Set();let arr=[];
   res.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(c=>{if(!vistos.has(c.u)){vistos.add(c.u);arr.push(c);}});});
-  if(et==='AR')arr.sort((a,b)=>{const ia=topAR.findIndex(k=>a.n.toLowerCase().includes(k)),ib=topAR.findIndex(k=>b.n.toLowerCase().includes(k));return(ia!==-1&&ib!==-1)?ia-ib:(ia!==-1?-1:(ib!==-1?1:0));});
+  if(et==='AR')arr.sort((a,b)=>rankAR(a.n)-rankAR(b.n));
   canales=arr;document.getElementById('vivo-titulo').textContent='TV EN VIVO • '+et.toUpperCase()+' ('+arr.length+' CANALES)';pintar(arr);
 }
 function osd(){const o=document.getElementById('player-osd');o.style.opacity='1';clearTimeout(tOsd);tOsd=setTimeout(()=>o.style.opacity='0',4000);}
 function zap(p){if(!lista.length)return;idx=(idx+p+lista.length)%lista.length;document.getElementById('osd-nom').textContent=(idx+1)+'. '+lista[idx].n;play(lista[idx].u);}
 function play(u){
-  limpiarPreview();
   const ld=document.getElementById('loader'),qs=document.getElementById('q-sel'),v=document.getElementById('video-player');
   ld.style.display='flex';document.getElementById('player-modal').style.display='block';qs.innerHTML='<option value="-1">Calidad: Auto</option>';osd();
   v.onplaying=()=>ld.style.display='none';v.onwaiting=()=>ld.style.display='flex';
@@ -229,6 +222,5 @@ document.addEventListener('keydown',e=>{if(document.getElementById('player-modal
 cargarPais('ar','argentina','AR');
 </script>
 </body>
-</html>
-                                                                                                                                                                                                       </html>
-   
+</html>                                                                                                                                                                                                                               </html>
+ 
